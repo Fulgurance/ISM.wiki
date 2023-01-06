@@ -19,6 +19,8 @@ _**Just make sure to allocate enough memory**_, because ISM will install as well
 
 After, reboot your virtual machine and we can start to install required packages and set a proper environment before we use ISM.
 
+# System setup
+
 We will start to check if the installed linux system have the requirements.
 Run in a terminal:
 
@@ -114,3 +116,4 @@ source ~/.bash_profile
 
 To finish, make sure in the running system **crystal** and **git** are installed.
 
+# ISM setup
