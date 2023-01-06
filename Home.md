@@ -80,9 +80,7 @@ if [ -x dummy ]
 rm -f dummy.c dummy
 EOF
 
-bash version-check.sh`````
-
-
+bash version-check.sh`
 
 Check the result of the executed script and installed the missing programs.
 
