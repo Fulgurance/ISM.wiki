@@ -87,7 +87,9 @@ bash version-check.sh
 Check the result of the executed script and installed the missing programs.
 
 At the end of your **~/.bash_profile**, add the following line:
-`exec env -i HOME=$HOME TERM=$TERM PS1='\u:\w\$ ' /bin/bash`
+~
+exec env -i HOME=$HOME TERM=$TERM PS1='\u:\w\$ ' /bin/bash
+~
 
 The same for the **~/.bashrc** file:
 ~~~
@@ -101,7 +103,11 @@ export LC_ALL PATH
 ~~~
 
 And to finish, as root, run this command:
-`[ ! -e /etc/bash.bashrc ] || mv -v /etc/bash.bashrc /etc/bash.bashrc.NOUSE`
+~
+[ ! -e /etc/bash.bashrc ] || mv -v /etc/bash.bashrc /etc/bash.bashrc.NOUSE
+~
 
 _**Then, everytime you log in a terminal to use ISM, make sure to load the new ~/.bash_profile:**_
-`source ~/.bash_profile`
+~
+source ~/.bash_profile
+~
