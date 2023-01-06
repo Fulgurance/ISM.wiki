@@ -153,3 +153,27 @@ To be more comfortable, you can set an alias to just type ism in the terminal:
 ~~~
 alias ism=./ism
 ~~~
+
+####ISM configuration
+Now we will start to configure ISM to setup the root path, a proper make option to reduce the compilation time, open the ports we need to install the system base , synchronize them.
+
+So first , set the root path where we will install the new system:
+~~~
+ism settings -srp /mnt/ism
+~~~
+
+Set an appropriate job number, adapted to your virtual machine capacity:
+~~~
+ism settings -smo -j5
+~~~
+
+Now open the 2 required port we need for ISM:
+~~~
+ism port open https://github.com/fulgurance/SystemBase-CrossToolchain
+ism port open https://github.com/fulgurance/SystemBase-TemporaryTools
+~~~
+
+Now we can synchronize ism with the remotely ports:
+~~~
+ism software synchronize
+~~~
