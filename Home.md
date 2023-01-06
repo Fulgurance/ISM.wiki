@@ -22,7 +22,8 @@ After, reboot your virtual machine and we can start to install required packages
 We will start to check if the installed linux system have the requirements.
 Run in a terminal:
 
-~~~cat > version-check.sh << "EOF"
+~~~
+cat > version-check.sh << "EOF"
 #!/bin/bash
 # Simple script to list version numbers of critical development tools
 export LC_ALL=C
