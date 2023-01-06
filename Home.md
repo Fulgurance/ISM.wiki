@@ -22,7 +22,7 @@ After, reboot your virtual machine and we can start to install required packages
 We will start to check if the installed linux system have the requirements.
 Run in a terminal:
 
-`cat > version-check.sh << "EOF"
+```cat > version-check.sh << "EOF"
 #!/bin/bash
 # Simple script to list version numbers of critical development tools
 export LC_ALL=C
@@ -80,7 +80,7 @@ if [ -x dummy ]
 rm -f dummy.c dummy
 EOF
 
-bash version-check.sh`
+bash version-check.sh```
 
 Check the result of the executed script and installed the missing programs.
 
@@ -88,13 +88,13 @@ At the end of your **~/.bash_profile**, add the following line:
 `exec env -i HOME=$HOME TERM=$TERM PS1='\u:\w\$ ' /bin/bash`
 
 The same for the **~/.bashrc** file:
-`set +h
+```set +h
 umask 022
 LC_ALL=POSIX
 PATH=/usr/bin
 if [ ! -L /bin ]; then PATH=/bin:$PATH; fi
 PATH=/mnt/ism/tools/bin:$PATH
-export LC_ALL PATH`
+export LC_ALL PATH```
 
 And to finish, as root, run this command:
 `[ ! -e /etc/bash.bashrc ] || mv -v /etc/bash.bashrc /etc/bash.bashrc.NOUSE`
