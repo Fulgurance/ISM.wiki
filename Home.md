@@ -129,6 +129,7 @@ _(Optional)_: You can change the path where you would like to install the new ge
 To finish, make sure in the running system **crystal** and **git** are installed.
 
 #### ISM setup
+
 First clone the ISM repository:
 ~~~
 git clone https://github.com/fulgurance/ism
