@@ -90,7 +90,8 @@ At the end of your **~/.bash_profile**, add the following line:
 `exec env -i HOME=$HOME TERM=$TERM PS1='\u:\w\$ ' /bin/bash`
 
 The same for the **~/.bashrc** file:
-~~~set +h
+~~~
+set +h
 umask 022
 LC_ALL=POSIX
 PATH=/usr/bin
