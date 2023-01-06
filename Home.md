@@ -114,6 +114,37 @@ _**Then, everytime you log in a terminal to use ISM, make sure to load the new ~
 source ~/.bash_profile
 ~~~
 
+Generate the default directory where we will install the new system:
+~~~
+sudo mkdir -pv /mnt/ism
+~~~
+
+_(Optional)_: You can change the path where you would like to install the new generated Linux system, it's not a problem. But if you do that , just make sure to change the path as well in the ~./bashrc you generated before, for the PATH variable, and as well in the future instructions when we will set the root path
+.
 To finish, make sure in the running system **crystal** and **git** are installed.
 
 #### ISM setup
+First clone the ISM repository:
+~~~
+git clone https://github.com/fulgurance/ism
+~~~
+
+Move to the cloned repository path:
+~~~
+cd ism
+~~~
+
+And build it:
+~~~
+crystal build Main.cr -o ism
+~~~
+
+Now you will be able to use ISM like that:
+~~~
+./ism
+~~~
+
+To be more comfortable, you can set an alias to just type ism in the terminal:
+~~~
+alias ism=./ism
+~~~
