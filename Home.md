@@ -111,3 +111,6 @@ _**Then, everytime you log in a terminal to use ISM, make sure to load the new ~
 ~~~
 source ~/.bash_profile
 ~~~
+
+To finish, make sure in the running system **crystal** and **git** are installed.
+
