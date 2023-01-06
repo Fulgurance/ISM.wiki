@@ -155,7 +155,8 @@ To be more comfortable, you can set an alias to just type ism in the terminal:
 alias ism=./ism
 ~~~
 
-####ISM configuration
+#### ISM configuration
+
 Now we will start to configure ISM to setup the root path, a proper make option to reduce the compilation time, open the ports we need to install the system base , synchronize them.
 
 So first , set the root path where we will install the new system:
