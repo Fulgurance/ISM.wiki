@@ -83,7 +83,6 @@ EOF
 bash version-check.sh
 ~~~
 
-
 Check the result of the executed script and installed the missing programs.
 
 At the end of your **~/.bash_profile**, add the following line:
@@ -96,7 +95,8 @@ LC_ALL=POSIX
 PATH=/usr/bin
 if [ ! -L /bin ]; then PATH=/bin:$PATH; fi
 PATH=/mnt/ism/tools/bin:$PATH
-export LC_ALL PATH~~~
+export LC_ALL PATH
+~~~
 
 And to finish, as root, run this command:
 `[ ! -e /etc/bash.bashrc ] || mv -v /etc/bash.bashrc /etc/bash.bashrc.NOUSE`
