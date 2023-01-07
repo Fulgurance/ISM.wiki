@@ -131,7 +131,7 @@ _(Optional)_: You can change the path where you would like to install the new ge
 .
 To finish, make sure in the running system **crystal** and **git** are installed.
 
-### ISM setup
+### ˪ISM setup
 
 First clone the ISM repository:
 ~~~
@@ -158,7 +158,7 @@ To be more comfortable, you can set an alias to just type ism in the terminal:
 alias ism=./ism
 ~~~
 
-### ISM configuration
+### ˪ISM configuration
 
 Now we will start to configure ISM to setup the root path, a proper make option to reduce the compilation time, open the ports we need to install the system base , synchronize them.
 
