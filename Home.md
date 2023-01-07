@@ -1,4 +1,4 @@
-# **Welcome to the ISM wiki!**
+# Welcome to the ISM wiki!
 
 ## Introduction
 This is the very first guide of usage for ISM.
