@@ -231,7 +231,7 @@ Now actually, you finished to install all availables **working** softwares.
 Before you read the next lines (and possibly break the generated system), you can try the new generated system to see if it work properly.
 With sudo, you can perform a chroot:
 ~~~
-chroot "/mnt/ism" /usr/bin/env -i   \
+sudo chroot "/mnt/ism" /usr/bin/env -i   \
     HOME=/root                  \
     TERM="$TERM"                \
     PS1='(ISM Chroot) \u:\w\$ ' \
@@ -250,3 +250,8 @@ sudo ism port open https://github.com/fulgurance/SystemBase-Basic
 ~~~
 
 This port purpose is to contain the basic software for a minimal linux system. Actually some softwares are just not ready for installations and have as well missing dependencies.
+
+If you are looking for a specific software in the database, you can do it like that:
+~~~
+ism software -se <softwarename>
+~~~
