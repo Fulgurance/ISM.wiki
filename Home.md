@@ -182,7 +182,7 @@ ism software synchronize
 
 ISM is now ready to use !
 
-### Install the system base
+## Install the system base
 
 Now, as a normal user, we can install the main base of the new Linux system:
 ~~~
