@@ -1,6 +1,6 @@
 # Welcome to the ISM Guide!
 
-## 1) - Introduction
+## 1 - Introduction
 This is the very first guide of usage for ISM.
 
 This documentation focus on the **Alpha-06012023** version and help actually the tester to setup a good environment to test the software.
@@ -185,7 +185,7 @@ ism software synchronize
 
 ISM is now ready to use !
 
-## Install the system base
+## 2 - Install the system base
 
 In this section, we will start now to install the cross toolchain and some temporary tools needed for the next steps. Make sure to copy past properly the commands, because at the beginning, all commands will be execute with _**normal user**_, but after, it will be required to run it with _****sudo****_.
 
@@ -228,7 +228,7 @@ Now we can start to install the last temporary tools. Make sure to run now the f
 sudo ism software install util-linux-pass1
 ~~~
 
-# Conclusion
+# 3 - Conclusion
 Now actually, you finished to install all availables **working** softwares. 
 
 Before you read the next lines (and possibly break the generated system), you can try the new generated system to see if it work properly.
