@@ -4,7 +4,7 @@
 This is the very first guide of usage for ISM.
 
 This documentation focus on the **Alpha-0.18.96** version and help actually the tester to setup a good environment to test the software.
-Please, contribute to ISM by test it in a virtual machine and report the bug you can found.
+Please, contribute to ISM by test it in a virtual machine and report the bugs you can found.
 
 _If you have as well any suggestions about the project, to improve it, feel free !_
 
