@@ -1,6 +1,6 @@
 # Welcome to the ISM Guide!
 
-## [1] - Introduction
+## 1) - Introduction
 This is the very first guide of usage for ISM.
 
 This documentation focus on the **Alpha-06012023** version and help actually the tester to setup a good environment to test the software.
