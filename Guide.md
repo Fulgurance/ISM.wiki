@@ -172,7 +172,7 @@ Set an appropriate job number, adapted to your virtual machine capacity:
 ism settings -smo -j5
 ~~~
 
-Now open the 2 required port we need for ISM:
+Now open the 2 required ports we need for ISM:
 ~~~
 ism port open https://github.com/fulgurance/SystemBase-CrossToolchain
 ism port open https://github.com/fulgurance/SystemBase-TemporaryTools
