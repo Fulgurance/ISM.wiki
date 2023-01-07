@@ -179,3 +179,14 @@ Now we can synchronize ism with the remotely ports:
 ~~~
 ism software synchronize
 ~~~
+
+ISM is now ready to use !
+
+### Install the system base
+
+Now, as a normal user, we can install the main base of the new Linux system:
+~~~
+ism software install systembase-pass2
+~~~
+
+ISM will calculate all the dependencies we need , and just enter y for yes and then press enter to start the installation of the main base.
