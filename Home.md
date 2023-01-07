@@ -226,7 +226,20 @@ sudo ism software install util-linux-pass1
 ~~~
 
 # Conclusion
-Now actually, you finished to install all availables **working** softwares. If you wish, you can try to install the last missing package from the SystemBase-TemporaryTools port, named **systembase-pass3**. But you need to be aware now the next steps are just experimental, and all of the next packages haven't been tested yet.
+Now actually, you finished to install all availables **working** softwares. 
+
+Before you read the next lines (and possibly break the generated system), you can try the new generated system to see if it work properly.
+With sudo, you can perform a chroot:
+~~~
+chroot "/mnt/ism" /usr/bin/env -i   \
+    HOME=/root                  \
+    TERM="$TERM"                \
+    PS1='(ISM Chroot) \u:\w\$ ' \
+    PATH=/usr/bin:/usr/sbin     \
+    /bin/bash --login +h
+~~~
+
+Actually the system may have missing important files, like **/etc/passwd**, **/etc/group**. It's because **systembase-pass3** implementation isn't finished yet. If you wish, you can try to install this last missing package from the SystemBase-TemporaryTools port. But you need to be aware now the next steps are just experimental, and all of the next packages haven't been tested yet.
 ~~~
 sudo ism software install systembase-pass3
 ~~~
