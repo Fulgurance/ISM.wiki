@@ -184,9 +184,13 @@ ISM is now ready to use !
 
 ## Install the system base
 
+In this section, we will start now to install the cross toolchain and some temporary tools needed for the next steps. Make sure to copy past properly the commands, because at the beginning, all commands will be execute with _**normal user**_, but after, it will be required to run it with _****sudo****_.
+
+### Install the cross toolchain and temporary tools
+
 Now, as a normal user, we can install the main base of the new Linux system:
 ~~~
 ism software install systembase-pass2
 ~~~
 
-ISM will calculate all the dependencies we need , and just enter y for yes and then press enter to start the installation of the main base.
+ISM will calculate all the dependencies we need , and just enter **y** for yes and then press enter to start the installation of the main base.
