@@ -22,7 +22,7 @@ _**Just make sure to allocate enough memory**_, because ISM will install as well
 
 After, reboot your virtual machine and we can start to install required packages and set a proper environment before we use ISM.
 
-### System setup
+### \System setup
 
 We will start to check if the installed linux system have the requirements.
 Run in a terminal:
