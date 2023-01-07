@@ -219,3 +219,21 @@ mount -vt tmpfs tmpfs /mnt/ism/run
 ~~~
 
 ### Install the last temporary tools
+
+Now we can start to install the last temporary tools. Make sure to run now the following command with sudo:
+~~~
+sudo ism software install util-linux-pass1
+~~~
+
+# Conclusion
+Now actually, you finished to install all availables **working** softwares. If you wish, you can try to install the last missing package from the SystemBase-TemporaryTools port, named **systembase-pass3**. But you need to be aware now the next steps are just experimental, and all of the next packages haven't been tested yet.
+~~~
+sudo ism software install systembase-pass3
+~~~
+
+If you are very curious and would like to help to the development, you can try the recently added port SystemBase-Basic:
+~~~
+sudo ism port open https://github.com/fulgurance/SystemBase-Basic
+~~~
+
+This port purpose is to contain the basic software for a minimal linux system. Actually some softwares are just not ready for installations and have as well missing dependencies.
