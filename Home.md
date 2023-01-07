@@ -194,3 +194,28 @@ ism software install systembase-pass2
 ~~~
 
 ISM will calculate all the dependencies we need , and just enter **y** for yes and then press enter to start the installation of the main base.
+
+### Prepare the new system for the next installation step
+
+Before we will install the last needed temporary tools, we need first to change the ownership of the new system to the user root, and as well mount some require file systems.
+
+So first, we change the ownership. As **root**, run:
+~~~
+chown -R root:root /mnt/ism/{usr,lib,var,etc,bin,sbin,tools}
+case $(uname -m) in
+  x86_64) chown -R root:root /mnt/ism/lib64 ;;
+esac
+~~~
+
+Then, mount the require file systems. As **root** again, run:
+~~~
+mknod -m 600 /mnt/ism/dev/console c 5 1
+mknod -m 666 /mnt/ism/dev/null c 1 3
+mount -v --bind /dev /mnt/ism/dev
+mount -v --bind /dev/pts /mnt/ism/dev/pts
+mount -vt proc proc /mnt/ism/proc
+mount -vt sysfs sysfs /mnt/ism/sys
+mount -vt tmpfs tmpfs /mnt/ism/run
+~~~
+
+### Install the last temporary tools
