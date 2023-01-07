@@ -3,7 +3,7 @@
 ## Introduction
 This is the very first guide of usage for ISM.
 
-This documentation focus on the **Alpha-0.18.96** version and help actually the tester to setup a good environment to test the software.
+This documentation focus on the **Alpha-06012023** version and help actually the tester to setup a good environment to test the software.
 Please, contribute to ISM by test it in a virtual machine and report the bugs you can found.
 
 _If you have as well any suggestions about the project, to improve it, feel free !_
@@ -135,7 +135,7 @@ To finish, make sure in the running system **crystal** and **git** are installed
 
 First clone the ISM repository:
 ~~~
-git clone https://github.com/fulgurance/ism --branch=Alpha-0.18.96
+git clone https://github.com/fulgurance/ism --branch=Alpha-06012023
 ~~~
 
 Move to the cloned repository path:
