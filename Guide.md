@@ -13,8 +13,11 @@ Actually all test was performed under virtual machine with _VirtualBox_.
 It's up to you about the hypervisor you use, but I'm not aware about the bugs you can have.
 
 First install a random Linux distribution in a freshly new virtual machine.
+
 _I recommand you Calculate Linux actually, because this distribution can build properly Crystal (the language used to code ISM), and follow properly the requirement for the Linux From Scratch Book._
+
 _**Just make sure to allocate enough memory**_, because ISM will install as well a new Linux system.
+
 **_Make sure as well the user you will use can have sudo access._**
 
 After, reboot your virtual machine and we can start to install required packages and set a proper environment before we use ISM.
