@@ -1,5 +1,6 @@
 **Ready to use VirtualBox Machine to use ISM:**
 
+_VM uploading in process ..._
 
 ***
 
