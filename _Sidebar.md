@@ -5,7 +5,16 @@
 
 **VM Informations**
 > _**OS:**_
-> **Calculate Linux:**
+> **Calculate Linux**
+>
+> _**Base Memory:**_
+> **8GB**
+>
+> _**Storage:**_
+> **100GB**
+>
+> _**Processors:**_
+> **8CPUs**
 >
 > _**Accounts:**_
 >
