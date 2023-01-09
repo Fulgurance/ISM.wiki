@@ -16,6 +16,9 @@
 > _**Processors:**_
 > **8CPUs**
 >
+> _**Desktop:**_
+> **Kde Plasma**
+>
 > _**Accounts:**_
 >
 > **user:** root | **password:** alpha06012023
