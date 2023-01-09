@@ -1,6 +1,7 @@
 **Ready to use VirtualBox Machine to use ISM:**
 
 https://mega.nz/file/Q3JSVY5Q#rOej0kdyoLXW79b_R0qM_YQTEzLeXP9mz1v5mzImyrA
+Size: 3.81GB
 
 ***
 
