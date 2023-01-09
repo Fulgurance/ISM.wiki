@@ -139,6 +139,8 @@ To finish, make sure in the running system **crystal** and **git** are installed
 ### ISM setup
 
 First clone the ISM repository:
+
+_(Notice actually probably a new revision of the focused release for this guide is probably available, if you wish you can use the last release, generally it fixe bugs and add new improvements and features)_
 ~~~
 git clone https://github.com/fulgurance/ism --branch=Alpha-06012023
 ~~~
