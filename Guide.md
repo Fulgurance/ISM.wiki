@@ -191,7 +191,7 @@ ism software synchronize
 ~~~
 
 ***
-_Update_
+_Update with the Alpha-06012023-a_
 
 From the **Alpha-06012023-a** revision, you can set a target version for ports.
 This step is optional, but if you wish, you can run the new feature:
