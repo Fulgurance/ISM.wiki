@@ -6,6 +6,8 @@ This is the very first guide of usage for ISM.
 This documentation focus on the **Alpha-06012023** version and help actually the tester to setup a good environment to test the software.
 Please, contribute to ISM by test it in a virtual machine and report the bugs you can found.
 
+_Just for information, at the right of this page, you can download a ready to use VM to use ISM_
+
 _If you have as well any suggestions about the project, to improve it, feel free !_
 
 ## 2 - Setup
