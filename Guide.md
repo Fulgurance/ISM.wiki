@@ -140,7 +140,7 @@ To finish, make sure in the running system **crystal** and **git** are installed
 
 First clone the ISM repository:
 
-_(Notice actually probably a new revision of the focused release for this guide is probably available, if you wish you can use the last release, generally it fixe bugs and add new improvements and features)_
+_(Please notice actually probably a new revision of the focused release for this guide is probably available, if you wish you can use the last release, generally it fixe bugs and add new improvements and features)_
 ~~~
 git clone https://github.com/fulgurance/ism --branch=Alpha-06012023
 ~~~
@@ -189,6 +189,19 @@ Now we can synchronize ism with the remotely ports:
 ~~~
 ism software synchronize
 ~~~
+
+***
+_Update_
+
+From the **Alpha-06012023-a** revision, you can set a target version for ports.
+This step is optional, but if you wish, you can run the new feature:
+
+~~~
+ism port settargetversion Alpha-06012023
+~~~
+
+***
+
 
 ISM is now ready to use !
 
