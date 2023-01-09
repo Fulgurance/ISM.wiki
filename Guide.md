@@ -245,7 +245,7 @@ mount -vt tmpfs tmpfs /mnt/ism/run
 
 Now we can start to install the last temporary tools. Make sure to run now the following command with sudo:
 ~~~
-sudo ism software install util-linux-pass1
+sudo ./ism software install util-linux-pass1
 ~~~
 
 # Conclusion
