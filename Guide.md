@@ -179,15 +179,24 @@ So first , set the root path where we will install the new system:
 ism settings -srp /mnt/ism
 ~~~
 
-Set an appropriate job number, adapted to your virtual machine capacity:
+_(Optional)_: Set an appropriate job number, adapted to your virtual machine capacity (replace 5 by the correct number):
 ~~~
 ism settings -smo -j5
 ~~~
 
-Now open the 2 required ports we need for ISM:
+Now open the required ports we need for ISM and some optionals as well:
 ~~~
 ism port open https://github.com/fulgurance/SystemBase-CrossToolchain
 ism port open https://github.com/fulgurance/SystemBase-TemporaryTools
+ism port open https://github.com/Fulgurance/SystemBase-Basic
+ism port open https://github.com/Fulgurance/Shells-Extra
+ism port open https://github.com/Fulgurance/ProgrammingLanguages-Main
+ism port open https://github.com/Fulgurance/BaseLibraries-Main
+ism port open https://github.com/Fulgurance/Kernels-Main
+ism port open https://github.com/Fulgurance/NetworkingSoftwares-Main
+ism port open https://github.com/Fulgurance/NetworkingLibraries-Main
+ism port open https://github.com/Fulgurance/ProgrammingTools-Main
+ism port open https://github.com/Fulgurance/SoftwareManagers-Main
 ~~~
 
 Now we can synchronize ism with the remotely ports:
