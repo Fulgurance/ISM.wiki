@@ -221,17 +221,8 @@ ISM will calculate all the dependencies we need , and just enter **y** for yes a
 
 ### Prepare the new system for the next installation step
 
-Before we will install the last needed temporary tools, we need first to change the ownership of the new system to the user root, and as well mount some require file systems.
-
-So first, we change the ownership. As **root**, run:
-~~~
-chown -R root:root /mnt/ism/{usr,lib,var,etc,bin,sbin,tools}
-case $(uname -m) in
-  x86_64) chown -R root:root /mnt/ism/lib64 ;;
-esac
-~~~
-
-Then, mount the require file systems. As **root** again, run:
+Before we will install the last needed temporary tools, we need first to mount some required file systems.
+As **root**, run:
 ~~~
 mknod -m 600 /mnt/ism/dev/console c 5 1
 mknod -m 666 /mnt/ism/dev/null c 1 3
@@ -242,11 +233,11 @@ mount -vt sysfs sysfs /mnt/ism/sys
 mount -vt tmpfs tmpfs /mnt/ism/run
 ~~~
 
-### Install the last temporary tools
+### Install the last part of the base system
 
-Now we can start to install the last temporary tools. Make sure to run now the following command with sudo:
+Now we can start to install the last required softwares for the system base. Make sure to run now the following command with sudo:
 ~~~
-sudo ./ism software install util-linux-pass1
+sudo ism software install systembase-pass4
 ~~~
 
 # Conclusion
