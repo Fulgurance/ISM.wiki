@@ -237,7 +237,7 @@ mount -vt tmpfs tmpfs /mnt/ism/run
 
 Now we can start to install the last required softwares for the system base.
 
-First we will enable the installation by chroot.
+First we will can enable the installation by chroot, because the generated system now have the minimal requirements for the installation by chroot
 ~~~
 ism settings -eibc
 ~~~
@@ -252,6 +252,12 @@ And now, we can install the last required softwares
 sudo ism software install systembase-pass4
 ~~~
 
+We are ready to install the last important softwares for the system: the Linux kernel and ISM:
+~~~
+sudo ism software install linux ism
+~~~
+The Linux sources are installed in the path **/usr/src**.
+
 Now actually, you finished to install all needed softwares for the very first base of your new linux system. 
 
 # Conclusion
@@ -264,6 +270,11 @@ sudo chroot "/mnt/ism" /usr/bin/env -i   \
     PS1='(ISM Chroot) \u:\w\$ ' \
     PATH=/usr/bin:/usr/sbin     \
     /bin/bash --login +h
+~~~
+
+_(Optional and Experimental)_:And you can try to install a very cool shell addon named ble inside the chroot:
+~~~
+ism software install ble
 ~~~
 
 _Enjoy !_
