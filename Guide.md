@@ -235,15 +235,27 @@ mount -vt tmpfs tmpfs /mnt/ism/run
 
 ### Install the last part of the base system
 
-Now we can start to install the last required softwares for the system base. Make sure to run now the following command with sudo:
+Now we can start to install the last required softwares for the system base.
+
+First we will enable the installation by chroot.
+~~~
+ism settings -eibc
+~~~
+
+_(Optional)_: Again as before, you can set an appropriate job number for the generated system adapted to your virtual machine capacity (replace 5 by the correct number):
+~~~
+ism settings -scmo -j5
+~~~
+
+And now, we can install the last required softwares
 ~~~
 sudo ism software install systembase-pass4
 ~~~
 
-# Conclusion
-Now actually, you finished to install all availables **working** softwares. 
+Now actually, you finished to install all needed softwares for the very first base of your new linux system. 
 
-Before you read the next lines (and possibly break the generated system), you can try the new generated system to see if it work properly.
+# Conclusion
+You can try now the new generated system to see if it work properly.
 With sudo, you can perform a chroot:
 ~~~
 sudo chroot "/mnt/ism" /usr/bin/env -i   \
@@ -252,23 +264,6 @@ sudo chroot "/mnt/ism" /usr/bin/env -i   \
     PS1='(ISM Chroot) \u:\w\$ ' \
     PATH=/usr/bin:/usr/sbin     \
     /bin/bash --login +h
-~~~
-
-Actually the system may have missing important files, like **/etc/passwd**, **/etc/group**. It's because **systembase-pass3** implementation isn't finished yet. If you wish, you can try to install this last missing package from the SystemBase-TemporaryTools port. But you need to be aware now the next steps are just experimental, and all of the next packages haven't been tested yet.
-~~~
-sudo ism software install systembase-pass3
-~~~
-
-If you are very curious and would like to help to the development, you can try the recently added port SystemBase-Basic:
-~~~
-sudo ism port open https://github.com/fulgurance/SystemBase-Basic
-~~~
-
-This port purpose is to contain the basic software for a minimal linux system. Actually some softwares are just not ready for installations and have as well missing dependencies.
-
-If you are looking for a specific software in the database, you can do it like that:
-~~~
-ism software -se <softwarename>
 ~~~
 
 _Enjoy !_
