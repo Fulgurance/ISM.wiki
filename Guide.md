@@ -3,7 +3,7 @@
 ## 1 - Introduction
 This is the very first guide of usage for ISM.
 
-This documentation focus on the **Alpha-06012023** version and help actually the tester to setup a good environment to test the software.
+This documentation focus on the **Alpha-13022023** version and help actually the tester to setup a good environment to test the software.
 Please, contribute to ISM by test it in a virtual machine and report the bugs you can found.
 
 _If you have as well any suggestions about the project, to improve it, feel free !_
@@ -142,12 +142,22 @@ First clone the ISM repository:
 
 _(Please notice actually probably a new revision of the focused release for this guide is probably available, if you wish you can use the last release, generally it fixe bugs and add new improvements and features)_
 ~~~
-git clone https://github.com/fulgurance/ism --branch=Alpha-06012023
+git clone https://github.com/fulgurance/ism --branch=Alpha-13022023
 ~~~
 
-Move to the cloned repository path:
+Move the ism directory to /usr/share with sudo:
 ~~~
-cd ism
+sudo mv ism /usr/share/
+~~~
+
+And change the default owner for this directory:
+~~~
+sudo chown -R username:username /usr/share/ism
+~~~
+
+Go now to the ism source path:
+~~~
+cd /usr/share/ism
 ~~~
 
 And build it:
@@ -155,14 +165,9 @@ And build it:
 crystal build Main.cr -o ism
 ~~~
 
-Now you will be able to use ISM like that:
+Then, as root, copy it to /usr/bin and clean the current directory:
 ~~~
-./ism
-~~~
-
-To be more comfortable, you can set an alias to just type ism in the terminal:
-~~~
-alias ism=./ism
+sudo cp ism /usr/bin/ism && rm ism
 ~~~
 
 ### ISM configuration
