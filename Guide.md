@@ -214,7 +214,7 @@ In this section, we will start now to install the cross toolchain and some tempo
 
 Now, as a normal user, we can install the main base of the new Linux system:
 ~~~
-ism software install systembase-pass2
+ism software install gcc-pass2
 ~~~
 
 ISM will calculate all the dependencies we need , and just enter **y** for yes and then press enter to start the installation of the main base.
