@@ -230,7 +230,6 @@ mount -v --bind /dev /mnt/ism/dev
 mount -v --bind /dev/pts /mnt/ism/dev/pts
 mount -vt proc proc /mnt/ism/proc
 mount -vt sysfs sysfs /mnt/ism/sys
-mount -vt tmpfs tmpfs /mnt/ism/run
 ~~~
 
 ### Install the last part of the base system
