@@ -170,6 +170,22 @@ Then, as root, copy it to /usr/bin and clean the current directory:
 sudo cp ism /usr/bin/ism && rm ism
 ~~~
 
+To finish, we need now just to generate the minimal required directories for Ism and set rights properly:
+~~~
+sudo mkdir -pv /etc/ism
+sudo mkdir -pv /run/ism/softwares
+sudo mkdir -pv /run/ism/installedsoftwares
+sudo mkdir -pv /run/ism/ports
+sudo mkdir -pv /mnt/ism/etc/ism
+sudo mkdir -pv /mnt/ism/run/ism/softwares
+sudo mkdir -pv /mnt/ism/run/ism/installedsoftwares
+sudo mkdir -pv /mnt/ism/run/ism/ports
+sudo chown -R username:username /etc/ism
+sudo chown -R username:username /run/ism
+sudo chown -R username:username /mnt/ism/etc/ism
+sudo chown -R username:username /mnt/ism/run/ism
+~~~
+
 ### ISM configuration
 
 Now we will start to configure ISM to setup the root path, a proper make option to reduce the compilation time, open the ports we need to install the system base , synchronize them.
