@@ -220,6 +220,11 @@ Now we can synchronize ism with the remotely ports:
 ism software synchronize
 ~~~
 
+_(Optional but highly recommended)_: And to finish, target the matching release of ISM for all repositories:
+~~~
+ism port -stv Alpha-13022023
+~~~
+
 ISM is now ready to use !
 
 ## 3 - Install the system base
