@@ -182,8 +182,7 @@ sudo mkdir -pv /mnt/ism/run/ism/installedsoftwares
 sudo mkdir -pv /mnt/ism/run/ism/ports
 sudo chown -R username:username /etc/ism
 sudo chown -R username:username /run/ism
-sudo chown -R username:username /mnt/ism/etc/ism
-sudo chown -R username:username /mnt/ism/run/ism
+sudo chown -R username:username /mnt/ism
 ~~~
 
 ### ISM configuration
