@@ -239,6 +239,11 @@ ism software install gcc-pass2
 
 ISM will calculate all the dependencies we need , and just enter **y** for yes and then press enter to start the installation of the main base.
 
+Then, install with sudo the systembase-pass2 software:
+~~~
+sudo ism software install systembase-pass2
+~~~
+
 ### Prepare the new system for the next installation step
 
 Before we will install the last needed temporary tools, we need first to mount some required file systems.
