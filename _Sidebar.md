@@ -1,4 +1,6 @@
 **Wiki availables languages:**
+[English]( https://github.com/Fulgurance/ISM)
+[French]( https://github.com/Fulgurance/ISM)
 
 **Ready to use VirtualBox Machine to use ISM:**
 
