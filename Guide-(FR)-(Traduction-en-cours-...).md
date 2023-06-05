@@ -184,19 +184,19 @@ sudo chown -R username:username /mnt/ism
 
 ### Configuration de ISM
 
-Now we will start to configure ISM to setup the root path, a proper make option to reduce the compilation time, open the ports we need to install the system base , synchronize them.
+Maintenant nous allons commencer à configurer ISM pour définir le répertoire root, définir de bonnes variables pour make pour réduire le temps de compilation, ouvrir les ports nécessaires pour installer la base du système et les synchroniser.
 
-So first , set the root path where we will install the new system:
+Donc en premier , définissez le répertoire vers lequel nous allons installer le nouveau système:
 ~~~
 ism settings -srp /mnt/ism
 ~~~
 
-_(Optional)_: Set an appropriate job number, adapted to your virtual machine capacity (replace 5 by the correct number):
+_(Optionnel)_: Entrer un valeur appropriée pour le nombre de job, adapté aux capacités de votre machine virtuelle (remplacez 5 par le bon nombre):
 ~~~
 ism settings -smo -j5
 ~~~
 
-Now open the required ports we need:
+Maintenant ouvrez les ports dont nous avons besoin:
 ~~~
 ism port open https://github.com/Fulgurance/Utilities-Main
 ism port open https://github.com/Fulgurance/DisplayManagers-Main
@@ -237,21 +237,21 @@ ism port open https://github.com/Fulgurance/Sgml-Main
 ism port open https://github.com/Fulgurance/Shells-Extra
 ~~~
 
-Now we can synchronize the remotely ports:
+Maintenant on peut synchronizer les ports distants:
 ~~~
 ism software synchronize
 ~~~
 
-_(Optional but highly recommended)_: And to finish, target the matching release of ISM for all repositories:
+_(Optionnel mais recmmandé)_: Pour finir, ciblez la version correspondante à ISM pour tous les dépôts:
 ~~~
 ism port -stv Alpha-13022023
 ~~~
 
-ISM is now ready to use !
+ISM est désormais prêt pour utilisation !
 
-## 3 - Install the system base
+## 3 - Installer le système de base
 
-In this section, we will start now to install the cross toolchain and some temporary tools needed for the next steps. Make sure to copy past properly the commands, because at the beginning, all commands will be execute with _**normal user**_, but after, it will be required to run it with _****sudo****_.
+Dans cette section, we will start now to install the cross toolchain and some temporary tools needed for the next steps. Make sure to copy past properly the commands, because at the beginning, all commands will be execute with _**normal user**_, but after, it will be required to run it with _****sudo****_.
 
 ### Install the cross toolchain and temporary tools
 
