@@ -1,12 +1,12 @@
-# Welcome to the ISM Guide!
+# Bienvenue sur le guide de ISM!
 
 ## 1 - Introduction
-This is the very first guide of ISM usage.
+C'est le vrai premier guide pour l'utilisation de ISM.
 
-This documentation focus on the **Alpha-01072023** version and help actually the tester to setup a good environment to test the software.
-Please, contribute to ISM with tests in a virtual machine and report found bugs.
+Cette documentation se concentre sur la version **Alpha-01072023** et aide l'utilisateur pour préparer un bon environment pour tester le logiciel.
+S'il vous plaît, n'hésitez pas à contribuer auu projet ISM en faisant des tests en machine virtuels et en reportant les bugs trouvés.
 
-_If you have as well any suggestions about the project, to improve it, feel free !_
+_Si vous avez également des suggestions, n'hésitez pas, sentez-vous libre !_
 
 
 ***
