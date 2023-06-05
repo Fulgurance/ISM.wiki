@@ -242,7 +242,7 @@ Maintenant on peut synchronizer les ports distants:
 ism software synchronize
 ~~~
 
-_(Optionnel mais recmmandé)_: Pour finir, ciblez la version correspondante à ISM pour tous les dépôts:
+_(Optionnel mais recommandé)_: Pour finir, ciblez la version correspondante à ISM pour tous les dépôts:
 ~~~
 ism port -stv Alpha-13022023
 ~~~
