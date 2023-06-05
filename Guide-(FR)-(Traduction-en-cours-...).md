@@ -128,13 +128,13 @@ Et assurez vous que le chemin /mnt/ism est accessible par l'utilisateur courant,
 sudo chown -R username:username /mnt/ism
 ~~~
 
-_(Optionnel)_: You can change the path where you would like to install the new generated Linux system, it's not a problem. But if you do that , just make sure to change the path as well in the ~./bashrc you generated before, for the PATH variable, and as well in the future instructions when we will set the root path
+_(Optionnel)_: Vous pouvez changer le chemin vers lequel vous souhaitez installer le nouveau système Linux, ceci n'est pas un problème. Mais si vous faites cela , assurez vous de changer le chemin dans le fichier ~./bashrc généré précedemment, pour la variable PATH, et aussi dans les instructions suivantes lorsque vous allez définir le rootpath (le chemin root par défaut)
 .
-To finish, make sure in the running system **crystal** and **git** are installed.
+Pour finir, assurez vous que les logiciels **crystal** et **git** sont installés.
 
-### ISM setup
+### Préparation de ISM
 
-First clone the ISM repository:
+Pour commencer, clonez le dépôt ISM:
 
 _(Please notice actually probably a new revision of the focused release for this guide is probably available, if you wish you can use the last release, generally it fixe bugs and add new improvements and features)_
 ~~~
