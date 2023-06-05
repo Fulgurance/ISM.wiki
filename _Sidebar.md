@@ -8,7 +8,7 @@
 
 # **Ready to use VirtualBox Machine to use ISM:**
 
-[VirtualBoxVM-ISM.tar.xz]( https://mega.nz/file/Q3JSVY5Q#rOej0kdyoLXW79b_R0qM_YQTEzLeXP9mz1v5mzImyrA)
+[VirtualBoxVM-ISM.tar.xz]( https://github.com/Fulgurance/ISM/wiki/Guide-(FR))
 
 > Size: 3.81GB
 
