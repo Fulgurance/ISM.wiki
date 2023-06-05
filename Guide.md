@@ -25,7 +25,7 @@ _**Just make sure to allocate enough memory ( I advice 100GB)**_, because ISM wi
 
 ### System setup
 
-We will start to check if the installed linux system have the requirements.
+We will start to check first if the system have the minimal requirements.
 Run in a terminal:
 
 ~~~
@@ -166,6 +166,8 @@ Then, as root, copy it to /usr/bin and clean the current directory:
 sudo cp ism /usr/bin/ism && rm ism
 ~~~
 
+Before the next steps, remember to mount the partitions you need in /mnt/ism
+
 To finish, we need now just to generate the minimal required directories for Ism and set rights properly:
 ~~~
 sudo mkdir -pv /etc/ism
@@ -195,19 +197,45 @@ _(Optional)_: Set an appropriate job number, adapted to your virtual machine cap
 ism settings -smo -j5
 ~~~
 
-Now open the required ports we need for ISM and some optionals as well:
+Now open the required ports we need:
 ~~~
-ism port open https://github.com/fulgurance/SystemBase-CrossToolchain
-ism port open https://github.com/fulgurance/SystemBase-TemporaryTools
-ism port open https://github.com/Fulgurance/SystemBase-Basic
-ism port open https://github.com/Fulgurance/Shells-Extra
-ism port open https://github.com/Fulgurance/ProgrammingLanguages-Main
-ism port open https://github.com/Fulgurance/BaseLibraries-Main
-ism port open https://github.com/Fulgurance/Kernels-Main
-ism port open https://github.com/Fulgurance/NetworkingSoftwares-Main
-ism port open https://github.com/Fulgurance/NetworkingLibraries-Main
-ism port open https://github.com/Fulgurance/ProgrammingTools-Main
-ism port open https://github.com/Fulgurance/SoftwareManagers-Main
+https://github.com/Fulgurance/Utilities-Main
+https://github.com/Fulgurance/DisplayManagers-Main
+https://github.com/Fulgurance/Shells-Main
+https://github.com/Fulgurance/InitSystems-Main
+https://github.com/Fulgurance/SecurityLibraries-Main
+https://github.com/Fulgurance/BaseLibraries-Main
+https://github.com/Fulgurance/KdeSoftwares-Main
+https://github.com/Fulgurance/WebBrowsers-Main
+https://github.com/Fulgurance/ProgrammingLanguages-Main
+https://github.com/Fulgurance/ProgrammingTools-Main
+https://github.com/Fulgurance/MultimediaSoftwares-Main
+https://github.com/Fulgurance/NetworkingLibraries-Main
+https://github.com/Fulgurance/GraphicsLibraries-Main
+https://github.com/Fulgurance/NetworkingTools-Main
+https://github.com/Fulgurance/Bootloaders-Main
+https://github.com/Fulgurance/Fonts-Main
+https://github.com/Fulgurance/Kernels-Main
+https://github.com/Fulgurance/XorgBase-Main
+https://github.com/Fulgurance/FileSystems-Main
+https://github.com/Fulgurance/MultimediaLibraries-Main
+https://github.com/Fulgurance/SystemBase-Main
+https://github.com/Fulgurance/Security-Main
+https://github.com/Fulgurance/NetworkingTools-Extra
+https://github.com/Fulgurance/NetworkingSoftwares-Main
+https://github.com/Fulgurance/Archivers-Main
+https://github.com/Fulgurance/Xml-Main
+https://github.com/Fulgurance/WindowManagers-Main
+https://github.com/Fulgurance/VideoDrivers-Main
+https://github.com/Fulgurance/TextEditors-Main
+https://github.com/Fulgurance/Terminals-Main
+https://github.com/Fulgurance/SoftwareManagers-Main
+https://github.com/Fulgurance/KdeBase-Main
+https://github.com/Fulgurance/InputDrivers-Main
+https://github.com/Fulgurance/InputDriverLibraries-Main
+https://github.com/Fulgurance/GraphicsTools-Main
+https://github.com/Fulgurance/Sgml-Main
+https://github.com/Fulgurance/Shells-Extra
 ~~~
 
 Now we can synchronize ism with the remotely ports:
