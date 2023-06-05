@@ -297,6 +297,12 @@ _(Optional)_: Again as before, you can set an appropriate job number for the gen
 ism settings -scmo -j5
 ~~~
 
+Just before to start the most exciting part, don't forget to copy the network information for the new system:
+
+~~~
+sudo cp /etc/resolv.conf /mnt/ism/etc/resolv.conf
+~~~
+
 And now, we can install the last required softwares
 ~~~
 sudo ism software install systembase
