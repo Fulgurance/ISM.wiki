@@ -321,9 +321,17 @@ sudo chroot "/mnt/ism" /usr/bin/env -i   \
     /bin/bash --login +h
 ~~~
 
-_(Optional)_:Now you can try to install the plasma desktop environment !:
+_(Optional)_:Now you can try to install the plasma desktop environment ! It's a good oportunity for you to try the software.
+
+You can search a specific software like that:
 ~~~
-ism software ...
+ism software search softwarename
+~~~
+
+You will see as well some availables options. If you wish to enable or disable some, it's like that:
+~~~
+ism software -eo optiontoenable
+ism software -eo optiontodisable
 ~~~
 
 _Enjoy !_
