@@ -251,28 +251,28 @@ ISM est désormais prêt pour utilisation !
 
 ## 3 - Installer le système de base
 
-Dans cette section, we will start now to install the cross toolchain and some temporary tools needed for the next steps. Make sure to copy past properly the commands, because at the beginning, all commands will be execute with _**normal user**_, but after, it will be required to run it with _****sudo****_.
+Dans cette section, nous allons commencer à installer toute la cross toolchain et certains outils temporaires nécessaires pour les étapes suivantes. Assurez vous de copier-coller correctement les commandes, parce qu'au début, toutes les commandes seront exécutés en tant que _**utilisateur normal**_, mais après, il sera requis de les exécuter avec _****sudo****_.
 
-### Install the cross toolchain and temporary tools
+### Installer la cross toolchain and les outils temporaires
 
-Now, as a normal user, start to install the minimal stuff for a chroot under the new system:
+Maintenant, en tant qu'utilisateur normal, commencez à installer les outils minimum requis pour pouvoir faire un chroot dans le nouveau système:
 ~~~
 ism software install chrootbase
 ~~~
 
-ISM will calculate all the dependencies we need , and just enter **y** for yes and then press enter to start the installation of the main base.
+ISM va calculer toutes les dépendances dont nous avons besoin , entrez juste **y** pour oui et ensuite pressez entrer pour démarrer l'installation du système de base.
 
-Then, install with sudo systembase with the pass2 option, and then disable the option:
+Ensuite, installez avec sudo systembase avec l'option pass2, et ensuite désactivez la:
 ~~~
 ism software systembase -eo pass2
 sudo ism software install systembase-pass2
 ism software systembase -do pass2
 ~~~
 
-### Prepare the new system for the next installation step
+### Préparer le nouveau système pour la prochaine étape d'installation
 
-Before we will install the last needed temporary tools, we need first to mount some required file systems.
-As **root**, run:
+Avant que nous installions les derniers outils temporaires, nous devons tout d'abord monter les systèmes de fichiers nécessaires.
+En tant que **root**, exécutez:
 ~~~
 mknod -m 600 /mnt/ism/dev/console c 5 1
 mknod -m 666 /mnt/ism/dev/null c 1 3
@@ -282,41 +282,41 @@ mount -vt proc proc /mnt/ism/proc
 mount -vt sysfs sysfs /mnt/ism/sys
 ~~~
 
-### Install the last part of the base system
+### Installer la dernière partie du système de base
 
-Now we can start to install the last required softwares for the system base.
+Maintenant nous pouvons installer les derniers logiciels requis pour la base du système.
 
-First we can enable the installation by chroot, because the generated system now have the minimal requirements for that.
+En premier, nous pouvons activer le mode installation par chroot, parce que le système généré maintenant a les minimums de prérequis pour cela.
 ~~~
 ism settings -eibc
 ~~~
 
-_(Optional)_: Again as before, you can set an appropriate job number for the generated system adapted to your virtual machine capacity (replace 5 by the correct number):
+_(Optionnel)_: Comme la fois précédente, vous pouvez spécifier un nombre de jobs adapté à votre machine virtuelle (changez 5 par la valeur adaptée):
 ~~~
 ism settings -scmo -j5
 ~~~
 
-Just before to start the most exciting part, don't forget to copy the network information for the new system:
+Juste avant que nous commençions la partie la plus passionante, n'oubliez pas de copier les informations réseaux pour le nouveau système:
 
 ~~~
 sudo cp /etc/resolv.conf /mnt/ism/etc/resolv.conf
 ~~~
 
-And now, we can install the last required softwares
+Et maintenant, nous pouvons installer les derniers logiciels
 ~~~
 sudo ism software install systembase
 ~~~
 
-We are ready to install the last important softwares for the system: the Linux kernel and ISM:
+Nous sommes prêt pour installer les derniers logiciels les plus important pour le système: le noyau Linux et ISM:
 ~~~
 sudo ism software install linux ism
 ~~~
-The Linux sources are installed in the path **/usr/src**.
+Les sources du noyaux Linux sont installés dans **/usr/src**.
 
-Now actually, you finished to install all needed softwares for the very first base of your new linux system. 
+Actuellement, vous avez fini d'installer tous les logiciels nécessaires pour le socle d'un système Linux.
 
 # Conclusion
-You can now chroot under the new generated system:
+Vous pouvez maintenant rentrer en chroot dans le nouveau système généré:
 ~~~
 sudo chroot "/mnt/ism" /usr/bin/env -i   \
     HOME=/root                  \
@@ -326,17 +326,17 @@ sudo chroot "/mnt/ism" /usr/bin/env -i   \
     /bin/bash --login +h
 ~~~
 
-_(Optional)_:Now you can try to install the plasma desktop environment ! It's a good oportunity for you to try the software.
+_(Optionnel)_:Désormais, vous pouvez essayer d'installer l'environnement de bureau  Plasma! C'est l'occasion pour vous d'essayer le logiciel.
 
-You can search a specific software like that:
+Vous pouvez chercher un logiciel spécifique comme ceci:
 ~~~
 ism software search softwarename
 ~~~
 
-You will see as well some availables options. If you wish to enable or disable some, it's like that:
+Vous allez voir également que certaines options sont disponibles. Si vous souhaitez en activer ou désactiver certaines, il faut procéder comme cela:
 ~~~
 ism software -eo optiontoenable
 ism software -eo optiontodisable
 ~~~
 
-_Enjoy !_
+_Profitez !_
