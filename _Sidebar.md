@@ -1,8 +1,8 @@
 # **Wiki availables languages:**
-## English![](<img width="48" height="48" src="https://img.icons8.com/color/48/great-britain.png" alt="great-britain"/>)
+## English![](https://img.icons8.com/color/48/great-britain.png)
 *   [ISM Wiki - Alpha-13022023]( https://github.com/Fulgurance/ISM/wiki/Guide/df24f49b495d6e247343a2e3b40e846285d0d9fd)
 *   [ISM Wiki - Alpha-06012023]( https://github.com/Fulgurance/ISM/wiki/Guide/bffcd7f28287e7d80d5aa07801a6d1ee1fb197f7)
-## French![](<img width="48" height="48" src="https://img.icons8.com/color/48/france.png" alt="france"/>)
+## French![](https://img.icons8.com/color/48/france.png)
 
 # **Ready to use VirtualBox Machine to use ISM:**
 
