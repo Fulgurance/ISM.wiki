@@ -4,29 +4,29 @@
 C'est le vrai premier guide pour l'utilisation de ISM.
 
 Cette documentation se concentre sur la version **Alpha-01072023** et aide l'utilisateur pour préparer un bon environment pour tester le logiciel.
-S'il vous plaît, n'hésitez pas à contribuer auu projet ISM en faisant des tests en machine virtuels et en reportant les bugs trouvés.
+S'il vous plaît, n'hésitez pas à contribuer au projet ISM en faisant des tests en machine virtuels et en reportant les bugs trouvés.
 
 _Si vous avez également des suggestions, n'hésitez pas, sentez-vous libre !_
 
 
 ***
 
-## 2 - Setup
-Actually all test was performed under virtual machine with _VirtualBox_.
-It's up to you about the hypervisor, but I'm not aware about the bugs you can have.
+## 2 - Préparation
+Actuellement tous les tests ont été réalisé en machine virtuel avec _VirtualBox_.
+Vous pouvez prendre un autre hyperviseur si vous le souhaitez, mais je ne connais pas les bugs que vous pouvez potentiellement rencontrer.
 
-First start a new virtual machine with your favourite Linux LiveCD. I recommend you to use a liveCD with a graphical environment
+Tout d'abord, démarrez une nouvelle machine virtuelle avec le liveCD de votre choix. Je vous recommande pour plus de facilité d'utiliser un liveCD avec un environnement de bureau graphique
 
-_Normally, all distributions can do the job, but it's possible some of them will require bit more effort to setup properly the environment_
+_Normalement, n'importe quelle distribution peut faire le travail, mais il est possible que certaines d'entre elles demandent des efforts supplémentaires pour préparer un environnement correcte._
 
-_**Just make sure to allocate enough memory ( I advice 100GB)**_, because ISM will install a new Linux system.
+_**Assurez-vous d'allouer suffisamment d'espace ( je recommande 100GB)**_, car ISM va installer un nouveau système Linux.
 
-**_Make sure as well the current user have sudo access._**
+**_Faite attention également à ce que l'utilisateur ai un accès sudo._**
 
-### System setup
+### Préparation du système
 
-We will start to check first if the system have the minimal requirements.
-Run in a terminal:
+Nous allons tout d'abord vérifier que le système ai les pré-requis minimum.
+Exécutez dans un terminal:
 
 ~~~
 cat > version-check.sh << "EOF"
@@ -90,14 +90,14 @@ EOF
 bash version-check.sh
 ~~~
 
-Check the result of the executed script and installed the missing programs.
+Vérifiez le résultat de la commande exécutée et installez les programmes manquants.
 
-At the end of your **~/.bash_profile**, add the following line:
+À la fin de votre fichier **~/.bash_profile**, ajoutez la ligne suivante:
 ~~~
 exec env -i HOME=$HOME TERM=$TERM PS1='\u:\w\$ ' /bin/bash
 ~~~
 
-The same for the **~/.bashrc** file:
+La même chose pour le fichier **~/.bashrc**:
 ~~~
 set +h
 umask 022
@@ -108,27 +108,27 @@ PATH=/mnt/ism/tools/bin:$PATH
 export LC_ALL PATH
 ~~~
 
-And to finish, as root, run this command:
+Et pour finir, en root, exécutez cette commande:
 ~~~
 [ ! -e /etc/bash.bashrc ] || mv -v /etc/bash.bashrc /etc/bash.bashrc.NOUSE
 ~~~
 
-_**Then, everytime you log in a terminal to use ISM, make sure to load the new ~/.bash_profile:**_
+_**Maintenant, à chaque fois que vous lancez un nouveau terminal pour utiliser ISM, assurez vous vous ayez chargé le fichier ~/.bash_profile:**_
 ~~~
 source ~/.bash_profile
 ~~~
 
-Generate the default directory where we will install the new system:
+Générez le dossier par défaut où vous allez installer le nouveau système:
 ~~~
 sudo mkdir -pv /mnt/ism
 ~~~
 
-And make sure actually the path /mnt/ism is owned by you current user, not root:
+Et assurez vous que le chemin /mnt/ism est accessible par l'utilisateur courant, et non pas root:
 ~~~
 sudo chown -R username:username /mnt/ism
 ~~~
 
-_(Optional)_: You can change the path where you would like to install the new generated Linux system, it's not a problem. But if you do that , just make sure to change the path as well in the ~./bashrc you generated before, for the PATH variable, and as well in the future instructions when we will set the root path
+_(Optionnel)_: You can change the path where you would like to install the new generated Linux system, it's not a problem. But if you do that , just make sure to change the path as well in the ~./bashrc you generated before, for the PATH variable, and as well in the future instructions when we will set the root path
 .
 To finish, make sure in the running system **crystal** and **git** are installed.
 
