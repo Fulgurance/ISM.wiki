@@ -138,7 +138,7 @@ First clone the ISM repository:
 
 _(Please notice actually probably a new revision of the focused release for this guide is probably available, if you wish you can use the last release, generally it fixe bugs and add new improvements and features)_
 ~~~
-git clone https://github.com/fulgurance/ism --branch=Alpha-13022023
+git clone https://github.com/fulgurance/ism --branch=Alpha-01072023
 ~~~
 
 Move the ism directory to /usr/share with sudo:
