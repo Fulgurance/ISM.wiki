@@ -199,46 +199,46 @@ ism settings -smo -j5
 
 Now open the required ports we need:
 ~~~
-https://github.com/Fulgurance/Utilities-Main
-https://github.com/Fulgurance/DisplayManagers-Main
-https://github.com/Fulgurance/Shells-Main
-https://github.com/Fulgurance/InitSystems-Main
-https://github.com/Fulgurance/SecurityLibraries-Main
-https://github.com/Fulgurance/BaseLibraries-Main
-https://github.com/Fulgurance/KdeSoftwares-Main
-https://github.com/Fulgurance/WebBrowsers-Main
-https://github.com/Fulgurance/ProgrammingLanguages-Main
-https://github.com/Fulgurance/ProgrammingTools-Main
-https://github.com/Fulgurance/MultimediaSoftwares-Main
-https://github.com/Fulgurance/NetworkingLibraries-Main
-https://github.com/Fulgurance/GraphicsLibraries-Main
-https://github.com/Fulgurance/NetworkingTools-Main
-https://github.com/Fulgurance/Bootloaders-Main
-https://github.com/Fulgurance/Fonts-Main
-https://github.com/Fulgurance/Kernels-Main
-https://github.com/Fulgurance/XorgBase-Main
-https://github.com/Fulgurance/FileSystems-Main
-https://github.com/Fulgurance/MultimediaLibraries-Main
-https://github.com/Fulgurance/SystemBase-Main
-https://github.com/Fulgurance/Security-Main
-https://github.com/Fulgurance/NetworkingTools-Extra
-https://github.com/Fulgurance/NetworkingSoftwares-Main
-https://github.com/Fulgurance/Archivers-Main
-https://github.com/Fulgurance/Xml-Main
-https://github.com/Fulgurance/WindowManagers-Main
-https://github.com/Fulgurance/VideoDrivers-Main
-https://github.com/Fulgurance/TextEditors-Main
-https://github.com/Fulgurance/Terminals-Main
-https://github.com/Fulgurance/SoftwareManagers-Main
-https://github.com/Fulgurance/KdeBase-Main
-https://github.com/Fulgurance/InputDrivers-Main
-https://github.com/Fulgurance/InputDriverLibraries-Main
-https://github.com/Fulgurance/GraphicsTools-Main
-https://github.com/Fulgurance/Sgml-Main
-https://github.com/Fulgurance/Shells-Extra
+ism port open https://github.com/Fulgurance/Utilities-Main
+ism port open https://github.com/Fulgurance/DisplayManagers-Main
+ism port open https://github.com/Fulgurance/Shells-Main
+ism port open https://github.com/Fulgurance/InitSystems-Main
+ism port open https://github.com/Fulgurance/SecurityLibraries-Main
+ism port open https://github.com/Fulgurance/BaseLibraries-Main
+ism port open https://github.com/Fulgurance/KdeSoftwares-Main
+ism port open https://github.com/Fulgurance/WebBrowsers-Main
+ism port open https://github.com/Fulgurance/ProgrammingLanguages-Main
+ism port open https://github.com/Fulgurance/ProgrammingTools-Main
+ism port open https://github.com/Fulgurance/MultimediaSoftwares-Main
+ism port open https://github.com/Fulgurance/NetworkingLibraries-Main
+ism port open https://github.com/Fulgurance/GraphicsLibraries-Main
+ism port open https://github.com/Fulgurance/NetworkingTools-Main
+ism port open https://github.com/Fulgurance/Bootloaders-Main
+ism port open https://github.com/Fulgurance/Fonts-Main
+ism port open https://github.com/Fulgurance/Kernels-Main
+ism port open https://github.com/Fulgurance/XorgBase-Main
+ism port open https://github.com/Fulgurance/FileSystems-Main
+ism port open https://github.com/Fulgurance/MultimediaLibraries-Main
+ism port open https://github.com/Fulgurance/SystemBase-Main
+ism port open https://github.com/Fulgurance/Security-Main
+ism port open https://github.com/Fulgurance/NetworkingTools-Extra
+ism port open https://github.com/Fulgurance/NetworkingSoftwares-Main
+ism port open https://github.com/Fulgurance/Archivers-Main
+ism port open https://github.com/Fulgurance/Xml-Main
+ism port open https://github.com/Fulgurance/WindowManagers-Main
+ism port open https://github.com/Fulgurance/VideoDrivers-Main
+ism port open https://github.com/Fulgurance/TextEditors-Main
+ism port open https://github.com/Fulgurance/Terminals-Main
+ism port open https://github.com/Fulgurance/SoftwareManagers-Main
+ism port open https://github.com/Fulgurance/KdeBase-Main
+ism port open https://github.com/Fulgurance/InputDrivers-Main
+ism port open https://github.com/Fulgurance/InputDriverLibraries-Main
+ism port open https://github.com/Fulgurance/GraphicsTools-Main
+ism port open https://github.com/Fulgurance/Sgml-Main
+ism port open https://github.com/Fulgurance/Shells-Extra
 ~~~
 
-Now we can synchronize ism with the remotely ports:
+Now we can synchronize the remotely ports:
 ~~~
 ism software synchronize
 ~~~
@@ -256,16 +256,18 @@ In this section, we will start now to install the cross toolchain and some tempo
 
 ### Install the cross toolchain and temporary tools
 
-Now, as a normal user, we can install the main base of the new Linux system:
+Now, as a normal user, start to install the minimal stuff for a chroot under the new system:
 ~~~
-ism software install gcc-pass2
+ism software install chrootbase
 ~~~
 
 ISM will calculate all the dependencies we need , and just enter **y** for yes and then press enter to start the installation of the main base.
 
-Then, install with sudo the systembase-pass2 software:
+Then, install with sudo systembase with the pass2 option, and then disable the option:
 ~~~
+ism software systembase -eo pass2
 sudo ism software install systembase-pass2
+ism software systembase -do pass2
 ~~~
 
 ### Prepare the new system for the next installation step
@@ -285,7 +287,7 @@ mount -vt sysfs sysfs /mnt/ism/sys
 
 Now we can start to install the last required softwares for the system base.
 
-First we will can enable the installation by chroot, because the generated system now have the minimal requirements for the installation by chroot
+First we can enable the installation by chroot, because the generated system now have the minimal requirements for that.
 ~~~
 ism settings -eibc
 ~~~
@@ -297,7 +299,7 @@ ism settings -scmo -j5
 
 And now, we can install the last required softwares
 ~~~
-sudo ism software install systembase-pass4
+sudo ism software install systembase
 ~~~
 
 We are ready to install the last important softwares for the system: the Linux kernel and ISM:
@@ -309,8 +311,7 @@ The Linux sources are installed in the path **/usr/src**.
 Now actually, you finished to install all needed softwares for the very first base of your new linux system. 
 
 # Conclusion
-You can try now the new generated system to see if it work properly.
-With sudo, you can perform a chroot:
+You can now chroot under the new generated system:
 ~~~
 sudo chroot "/mnt/ism" /usr/bin/env -i   \
     HOME=/root                  \
@@ -320,9 +321,9 @@ sudo chroot "/mnt/ism" /usr/bin/env -i   \
     /bin/bash --login +h
 ~~~
 
-_(Optional and Experimental)_:And you can try to install a very cool shell addon named ble inside the chroot:
+_(Optional)_:Now you can try to install the plasma desktop environment !:
 ~~~
-ism software install ble
+ism software ...
 ~~~
 
 _Enjoy !_
