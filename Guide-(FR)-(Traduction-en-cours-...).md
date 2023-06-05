@@ -136,39 +136,38 @@ Pour finir, assurez vous que les logiciels **crystal** et **git** sont installé
 
 Pour commencer, clonez le dépôt ISM:
 
-_(Please notice actually probably a new revision of the focused release for this guide is probably available, if you wish you can use the last release, generally it fixe bugs and add new improvements and features)_
+_(Veuillez noter qu'il est possible qu'une nouvelle révision de la version ciblé pour ce guide soit disponible, si vous le souhaitez, vous pouvez l'utiliser, généralement cela règle des bugs et ajoute des optimisations ou fonctionnalités)_
 ~~~
 git clone https://github.com/fulgurance/ism --branch=Alpha-01072023
 ~~~
 
-Move the ism directory to /usr/share with sudo:
+Déplacez le dossier ism vers /usr/share avec sudo:
 ~~~
 sudo mv ism /usr/share/
 ~~~
 
-And change the default owner for this directory:
+Et changez le propriétaire du dossier par défaut:
 ~~~
 sudo chown -R username:username /usr/share/ism
 ~~~
 
-Go now to the ism source path:
+Maintenant rendez-vous dans le répertoire des sources de ISM:
 ~~~
 cd /usr/share/ism
 ~~~
 
-And build it:
+Compilez le:
 ~~~
 crystal build Main.cr -o ism
 ~~~
-
-Then, as root, copy it to /usr/bin and clean the current directory:
+Et maintenant, en root, copiez le binaire vers /usr/bin et nettoyez le répertoire courant:
 ~~~
 sudo cp ism /usr/bin/ism && rm ism
 ~~~
 
-Before the next steps, remember to mount the partitions you need in /mnt/ism
+Avant les étapes qui vont suivre, pensez à monte les partitions dont vous avez besoin remember dans /mnt/ism
 
-To finish, we need now just to generate the minimal required directories for Ism and set rights properly:
+Pour finir, nous avons besoin maintenant de générer les répertoires minimum nécessaires pour ISM et appliquer les bonnes permissions:
 ~~~
 sudo mkdir -pv /etc/ism
 sudo mkdir -pv /run/ism/softwares
@@ -183,7 +182,7 @@ sudo chown -R username:username /run/ism
 sudo chown -R username:username /mnt/ism
 ~~~
 
-### ISM configuration
+### Configuration de ISM
 
 Now we will start to configure ISM to setup the root path, a proper make option to reduce the compilation time, open the ports we need to install the system base , synchronize them.
 
