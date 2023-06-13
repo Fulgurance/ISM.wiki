@@ -168,21 +168,6 @@ sudo cp ism /usr/bin/ism && rm ism
 
 Before the next steps, remember to mount the partitions you need in /mnt/ism
 
-To finish, we need now just to generate the minimal required directories for Ism and set rights properly:
-~~~
-sudo mkdir -pv /etc/ism
-sudo mkdir -pv /run/ism/softwares
-sudo mkdir -pv /run/ism/installedsoftwares
-sudo mkdir -pv /run/ism/ports
-sudo mkdir -pv /mnt/ism/etc/ism
-sudo mkdir -pv /mnt/ism/run/ism/softwares
-sudo mkdir -pv /mnt/ism/run/ism/installedsoftwares
-sudo mkdir -pv /mnt/ism/run/ism/ports
-sudo chown -R username:username /etc/ism
-sudo chown -R username:username /run/ism
-sudo chown -R username:username /mnt/ism
-~~~
-
 ### ISM configuration
 
 Now we will start to configure ISM to setup the root path, a proper make option to reduce the compilation time, open the ports we need to install the system base , synchronize them.
@@ -245,7 +230,7 @@ ism software synchronize
 
 _(Optional but highly recommended)_: And to finish, target the matching release of ISM for all repositories:
 ~~~
-ism port -stv Alpha-13022023
+ism port -stv Alpha-01072023
 ~~~
 
 ISM is now ready to use !
@@ -266,7 +251,7 @@ ISM will calculate all the dependencies we need , and just enter **y** for yes a
 Then, install with sudo systembase with the pass2 option, and then disable the option:
 ~~~
 ism software systembase -eo pass2
-sudo ism software install systembase-pass2
+sudo ism software install systembase
 ism software systembase -do pass2
 ~~~
 
