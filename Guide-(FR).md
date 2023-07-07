@@ -3,7 +3,7 @@
 ## 1 - Introduction
 C'est le vrai premier guide pour l'utilisation de ISM.
 
-Cette documentation se concentre sur la version **Alpha-01072023** et aide l'utilisateur pour préparer un bon environment pour tester le logiciel.
+Cette documentation se concentre sur la version **Alpha-07072023** et aide l'utilisateur pour préparer un bon environment pour tester le logiciel.
 S'il vous plaît, n'hésitez pas à contribuer au projet ISM en faisant des tests en machine virtuels et en reportant les bugs trouvés.
 
 _Si vous avez également des suggestions, n'hésitez pas, sentez-vous libre !_
@@ -138,7 +138,7 @@ Pour commencer, clonez le dépôt ISM:
 
 _(Veuillez noter qu'il est possible qu'une nouvelle révision de la version ciblé pour ce guide soit disponible, si vous le souhaitez, vous pouvez l'utiliser, généralement cela règle des bugs et ajoute des optimisations ou fonctionnalités)_
 ~~~
-git clone https://github.com/fulgurance/ism --branch=Alpha-01072023
+git clone https://github.com/fulgurance/ism --branch=Alpha-07072023
 ~~~
 
 Déplacez le dossier ism vers /usr/share avec sudo:
@@ -229,7 +229,7 @@ ism software synchronize
 
 _(Optionnel mais recommandé)_: Pour finir, ciblez la version correspondante à ISM pour tous les dépôts:
 ~~~
-ism port -stv Alpha-01072023
+ism port -stv Alpha-07072023
 ~~~
 
 ISM est désormais prêt pour utilisation !
