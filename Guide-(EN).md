@@ -3,7 +3,7 @@
 ## 1 - Introduction
 This is the very first guide of ISM usage.
 
-This documentation focus on the **Alpha-01072023** version and help actually the tester to setup a good environment to test the software.
+This documentation focus on the **Alpha-07072023** version and help actually the tester to setup a good environment to test the software.
 Please, contribute to ISM with tests in a virtual machine and report found bugs.
 
 _If you have as well any suggestions about the project, to improve it, feel free !_
