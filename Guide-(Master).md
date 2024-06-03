@@ -314,6 +314,7 @@ sudo ism software language -eo english
 sudo ism software timezone -eo europe
 sudo ism software europe -eo london
 sudo ism software shell -eo bash
+sudo ism software cron -eo cronie
 sudo ism software logger -eo sysklogd
 sudo ism software windowmanager -eo kwin
 sudo ism software desktopenvironment -eo plasma-desktop
