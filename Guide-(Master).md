@@ -130,7 +130,7 @@ sudo chown -R username:username /mnt/ism
 
 _(Optional)_: You can change the path where you would like to install the new generated Linux system, it's not a problem. But if you do that , just make sure to change the path as well in the ~./bashrc you generated before, for the PATH variable, and as well in the future instructions when we will set the root path
 .
-To finish, make sure on the running system **crystal** and **git** are installed.
+To finish, make sure on the running system **crystal**,**meson**,**autoconf**,**automake**,**patch** and **git** are installed.
 
 ### ISM setup
 
@@ -279,7 +279,7 @@ ism settings -eibc
 
 _(Optional)_: Again as before, you can set an appropriate job number for the generated system adapted to your virtual machine capacity (replace 5 by the correct number):
 ~~~
-ism settings -scmo -j5
+ism settings -scmo -j8
 ~~~
 
 Just before to start the most exciting part, don't forget to copy the network information for the new system:
@@ -288,16 +288,40 @@ Just before to start the most exciting part, don't forget to copy the network in
 sudo cp /etc/resolv.conf /mnt/ism/etc/resolv.conf
 ~~~
 
-And now, we can install the last required softwares
+And now, we start a full plasma desktop environment.
+
+The main configuration is managed by a virtual software called **systembase-config**.
+**Systembase-Config** have as options other virtual softwares those manage the main components of the system.
+By this options, you can select the **bootloader, kernel, init system, the used filesystems, languages, timezones, shells, loggers, crons, windowmanagers, desktop environments, display managers** and graphical **servers**.
+
+First for each components, we will select the options we need/want.
+
 ~~~
-sudo ism software install systembase
+sudo ism software bootloader -eo grub
+sudo ism software grub -eo efibootmgr
+sudo ism software kernel -eo selinux-kernel
+sudo ism software init -eo openrc
+sudo ism software filesystem -eo dosfstools
+sudo ism software filesystem -eo btrfs-progs
+sudo ism software language -eo english
+sudo ism software timezone -eo europe
+sudo ism software europe -eo london
+sudo ism software shell -eo bash
+sudo ism software logger -eo sysklogd
+sudo ism software windowmanager -eo kwin
+sudo ism software desktopenvironment -eo plasma-desktop
+sudo ism software displaymanager -eo sddm
+sudo ism software graphicalserver -eo xorg
+sudo ism software graphicalserver -eo wayland
 ~~~
 
-We are ready to install the last important softwares for the system: the Linux kernel and ISM:
+Now we can install the configuration we setup:
+
 ~~~
-sudo ism software install linux ism
+sudo ism software install systembase-config
 ~~~
-The Linux sources are installed in the path **/usr/src**.
+
+The Linux sources are installed in the path **/usr/src/**.
 
 Now actually, you finished to install all needed softwares for the very first base of your new linux system. 
 
@@ -310,19 +334,6 @@ sudo chroot "/mnt/ism" /usr/bin/env -i   \
     PS1='(ISM Chroot) \u:\w\$ ' \
     PATH=/usr/bin:/usr/sbin     \
     /bin/bash --login +h
-~~~
-
-_(Optional)_:Now you can try to install the plasma desktop environment ! It's a good oportunity for you to try the software.
-
-You can search a specific software like that:
-~~~
-ism software search softwarename
-~~~
-
-You will see as well some availables options. If you wish to enable or disable some, it's like that:
-~~~
-ism software -eo optiontoenable
-ism software -eo optiontodisable
 ~~~
 
 _Enjoy !_
