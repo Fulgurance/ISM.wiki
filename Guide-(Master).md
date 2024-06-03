@@ -176,7 +176,7 @@ So first , set the root path where we will install the new system:
 ism settings -srp /mnt/ism
 ~~~
 
-_(Optional)_: Set an appropriate job number, adapted to your virtual machine capacity (replace 5 by the correct number):
+_(Optional)_: Set an appropriate job number, adapted to your virtual machine capacity (replace by the correct number):
 ~~~
 ism settings -smo -j8
 ~~~
@@ -277,7 +277,7 @@ First we can enable the installation by chroot, because the generated system now
 ism settings -eibc
 ~~~
 
-_(Optional)_: Again as before, you can set an appropriate job number for the generated system adapted to your virtual machine capacity (replace 5 by the correct number):
+_(Optional)_: Again as before, you can set an appropriate job number for the generated system adapted to your virtual machine capacity (replace by the correct number):
 ~~~
 ism settings -scmo -j8
 ~~~
