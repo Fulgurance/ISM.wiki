@@ -288,9 +288,16 @@ Just before to start the most exciting part, don't forget to copy the network in
 sudo cp /etc/resolv.conf /mnt/ism/etc/resolv.conf
 ~~~
 
-And now, we start a full plasma desktop environment.
+We are ready now to install the main base of the system:
 
-The main configuration is managed by a virtual software called **systembase-config**.
+~~~
+sudo ism software install systembase
+~~~
+
+Then we can start to install a full plasma desktop environment.
+
+The main configuration is managed by a virtual software called **Systembase-Config**.
+
 **Systembase-Config** have as options other virtual softwares those manage the main components of the system.
 By this options, you can select the **bootloader, kernel, init system, the used filesystems, languages, timezones, shells, loggers, crons, windowmanagers, desktop environments, display managers** and graphical **servers**.
 
@@ -326,7 +333,7 @@ The Linux sources are installed in the path **/usr/src/**.
 Now actually, you finished to install all needed softwares for the very first base of your new linux system. 
 
 # Conclusion
-You can now chroot under the new generated system:
+You can now chroot under the new generated system to finish to prepare the system, by create new user, create **/etc/default/grub** file, generate the bootloader with grub, create **/etc/fstab** file and activate the required services (via Openrc):
 ~~~
 sudo chroot "/mnt/ism" /usr/bin/env -i   \
     HOME=/root                  \
