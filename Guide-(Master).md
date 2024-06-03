@@ -13,13 +13,13 @@ _If you have as well any suggestions about the project, to improve it, feel free
 
 ## 2 - Setup
 Actually all test was performed under virtual machine with _VirtualBox_.
-It's up to you about the hypervisor, but I'm not aware about the bugs you can have.
+It's up to you about the hypervisor, but I am not aware about the bugs you can have.
 
 First start a new virtual machine with your favourite Linux LiveCD. I recommend you to use a liveCD with a graphical environment
 
 _Normally, all distributions can do the job, but it's possible some of them will require bit more effort to setup properly the environment_
 
-_**Just make sure to allocate enough memory ( I advice 100GB)**_, because ISM will install a new Linux system.
+_**Just make sure to allocate enough memory: I advice 100GiB of storage and 16GiB of RAM**_.
 
 **_Make sure as well the current user have sudo access._**
 
@@ -130,15 +130,14 @@ sudo chown -R username:username /mnt/ism
 
 _(Optional)_: You can change the path where you would like to install the new generated Linux system, it's not a problem. But if you do that , just make sure to change the path as well in the ~./bashrc you generated before, for the PATH variable, and as well in the future instructions when we will set the root path
 .
-To finish, make sure in the running system **crystal** and **git** are installed.
+To finish, make sure on the running system **crystal** and **git** are installed.
 
 ### ISM setup
 
 First clone the ISM repository:
 
-_(Please notice actually probably a new revision of the focused release for this guide is probably available, if you wish you can use the last release, generally it fixe bugs and add new improvements and features)_
 ~~~
-git clone https://github.com/fulgurance/ism --branch=Alpha-07072023
+git clone https://github.com/fulgurance/ism
 ~~~
 
 Move the ism directory to /usr/share with sudo:
@@ -166,7 +165,7 @@ Then, as root, copy it to /usr/bin and clean the current directory:
 sudo cp ism /usr/bin/ism && rm ism
 ~~~
 
-Before the next steps, remember to mount the partitions you need in /mnt/ism
+**Before the next steps, format and mount the partitions you need in /mnt/ism**
 
 ### ISM configuration
 
@@ -179,7 +178,7 @@ ism settings -srp /mnt/ism
 
 _(Optional)_: Set an appropriate job number, adapted to your virtual machine capacity (replace 5 by the correct number):
 ~~~
-ism settings -smo -j5
+ism settings -smo -j8
 ~~~
 
 Now open the required ports we need:
@@ -214,23 +213,24 @@ ism port open https://github.com/Fulgurance/WindowManagers-Main
 ism port open https://github.com/Fulgurance/VideoDrivers-Main
 ism port open https://github.com/Fulgurance/TextEditors-Main
 ism port open https://github.com/Fulgurance/Terminals-Main
-ism port open https://github.com/Fulgurance/SoftwareManagers-Main
 ism port open https://github.com/Fulgurance/KdeBase-Main
 ism port open https://github.com/Fulgurance/InputDrivers-Main
 ism port open https://github.com/Fulgurance/InputDriverLibraries-Main
 ism port open https://github.com/Fulgurance/GraphicsTools-Main
 ism port open https://github.com/Fulgurance/Sgml-Main
 ism port open https://github.com/Fulgurance/Shells-Extra
+ism port open https://github.com/Fulgurance/DatabaseLibraries-Main
+ism port open https://github.com/Fulgurance/OfficeSoftwares-Main
+ism port open https://github.com/Fulgurance/SystemGroups-Main
+ism port open https://github.com/Fulgurance/SystemUsers-Main
+ism port open https://github.com/Fulgurance/SystemLanguages-Main
+ism port open https://github.com/Fulgurance/SystemTimezones-Main
+ism port open https://github.com/Fulgurance/WebBrowsers-Main
 ~~~
 
 Now we can synchronize the remotely ports:
 ~~~
 ism software synchronize
-~~~
-
-_(Optional but highly recommended)_: And to finish, target the matching release of ISM for all repositories:
-~~~
-ism port -stv Alpha-07072023
 ~~~
 
 ISM is now ready to use !
