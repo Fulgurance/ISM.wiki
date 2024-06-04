@@ -169,7 +169,25 @@ sudo cp ism /usr/bin/ism && rm ism
 
 ### ISM configuration
 
+Before anything, we need to generate 2 required directories to make ISM work. That directories need to be owned by the current user.
+
+~~~
+sudo mkdir -pv /etc/ism
+sudo mkdir -pv /var/ism
+sudo chown -R username:username /etc/ism
+sudo chown -R username:username /var/ism
+~~~
+
+And then we need to temporary disable the secure mode to be able to create properly the cross toolchain:
+
+
+~~~
+sudo ism settings -dsm
+~~~
+
 Now we will start to configure ISM to setup the root path, a proper make option to reduce the compilation time, open the ports we need to install the system base , synchronize them.
+
+**PLEASE NOTICE FROM NOW ALL COMMANDS WILL BE RUN AS NORMAL USER.**
 
 So first , set the root path where we will install the new system:
 ~~~
@@ -288,9 +306,10 @@ Just before to start the most exciting part, don't forget to copy the network in
 sudo cp /etc/resolv.conf /mnt/ism/etc/resolv.conf
 ~~~
 
-We are ready now to install the main base of the system:
+We are ready now to switch to the secure mode and install the main base of the system:
 
 ~~~
+sudo ism settings -esm
 sudo ism software install systembase
 ~~~
 
