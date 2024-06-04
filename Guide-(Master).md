@@ -93,12 +93,12 @@ bash version-check.sh
 Check the result of the executed script and installed the missing programs.
 
 At the end of your **~/.bash_profile**, add the following line:
-~~~
+~~~bash
 exec env -i HOME=$HOME TERM=$TERM PS1='\u:\w\$ ' /bin/bash
 ~~~
 
 The same for the **~/.bashrc** file:
-~~~
+~~~bash
 set +h
 umask 022
 LC_ALL=POSIX
@@ -109,22 +109,22 @@ export LC_ALL PATH
 ~~~
 
 And to finish, as root, run this command:
-~~~
+~~~bash
 [ ! -e /etc/bash.bashrc ] || mv -v /etc/bash.bashrc /etc/bash.bashrc.NOUSE
 ~~~
 
 _**Then, everytime you log in a terminal to use ISM, make sure to load the new ~/.bash_profile:**_
-~~~
+~~~bash
 source ~/.bash_profile
 ~~~
 
 Generate the default directory where we will install the new system:
-~~~
+~~~bash
 sudo mkdir -pv /mnt/ism
 ~~~
 
 And make sure actually the path /mnt/ism is owned by you current user, not root:
-~~~
+~~~bash
 sudo chown -R username:username /mnt/ism
 ~~~
 
@@ -136,32 +136,32 @@ To finish, make sure on the running system **crystal**,**meson**,**autoconf**,**
 
 First clone the ISM repository:
 
-~~~
+~~~bash
 git clone https://github.com/fulgurance/ism
 ~~~
 
 Move the ism directory to /usr/share with sudo:
-~~~
+~~~bash
 sudo mv ism /usr/share/
 ~~~
 
 And change the default owner for this directory:
-~~~
+~~~bash
 sudo chown -R username:username /usr/share/ism
 ~~~
 
 Go now to the ism source path:
-~~~
+~~~bash
 cd /usr/share/ism
 ~~~
 
 And build it:
-~~~
+~~~bash
 crystal build Main.cr -o ism
 ~~~
 
 Then, as root, copy it to /usr/bin and clean the current directory:
-~~~
+~~~bash
 sudo cp ism /usr/bin/ism && rm ism
 ~~~
 
@@ -171,7 +171,7 @@ sudo cp ism /usr/bin/ism && rm ism
 
 Before anything, we need to generate two required directories to make ISM work. That directories need to be owned by the current user.
 
-~~~
+~~~bash
 sudo mkdir -pv /etc/ism
 sudo mkdir -pv /var/ism
 sudo chown -R username:username /etc/ism
@@ -181,7 +181,7 @@ sudo chown -R username:username /var/ism
 And then we need to temporary disable the **secure mode** to be able to create properly the cross toolchain:
 
 
-~~~
+~~~bash
 sudo ism settings -dsm
 ~~~
 
@@ -190,17 +190,17 @@ Now we will start to configure ISM to setup the root path, a proper make option 
 _**PLEASE NOTICE FROM NOW ALL COMMANDS WILL BE RUN AS NORMAL USER.**_
 
 So first , set the root path where we will install the new system:
-~~~
+~~~bash
 ism settings -srp /mnt/ism
 ~~~
 
 _(Optional)_: Set an appropriate job number, adapted to your virtual machine capacity (replace by the correct number):
-~~~
+~~~bash
 ism settings -smo -j8
 ~~~
 
 Now open the required ports we need:
-~~~
+~~~bash
 ism port open https://github.com/Fulgurance/Utilities-Main
 ism port open https://github.com/Fulgurance/DisplayManagers-Main
 ism port open https://github.com/Fulgurance/Shells-Main
@@ -247,7 +247,7 @@ ism port open https://github.com/Fulgurance/WebBrowsers-Main
 ~~~
 
 Now we can synchronize the remotely ports:
-~~~
+~~~bash
 ism software synchronize
 ~~~
 
@@ -260,7 +260,7 @@ In this section, we will start now to install the cross toolchain and some tempo
 ### Install the cross toolchain and temporary tools
 
 Now, as a normal user, start to install the minimal stuff for a chroot under the new system:
-~~~
+~~~bash
 ism software install chrootbase
 ~~~
 
@@ -270,7 +270,7 @@ Then, install with sudo systembase with the pass2 option, and then disable the o
 
 **Note: There is actually a bug with the current version when you enable and disable an option. So instead at the end of disabling the pass2, just delete the recorded settings:** ```sudo rm -rf /mnt/ism/etc/ism/softwares/SystemBase-Main```
 
-~~~
+~~~bash
 ism software systembase -eo pass2
 sudo ism software install systembase
 ism software systembase -do pass2
@@ -280,7 +280,7 @@ ism software systembase -do pass2
 
 Before we will install the last needed temporary tools, we need first to mount some required file systems.
 As **root**, run:
-~~~
+~~~bash
 mknod -m 600 /mnt/ism/dev/console c 5 1
 mknod -m 666 /mnt/ism/dev/null c 1 3
 mount -v --bind /dev /mnt/ism/dev
@@ -294,24 +294,24 @@ mount -vt sysfs sysfs /mnt/ism/sys
 Now we can start to install the last required softwares for the system base.
 
 First we can enable the installation by chroot, because the generated system now have the minimal requirements for that.
-~~~
+~~~bash
 ism settings -eibc
 ~~~
 
 _(Optional)_: Again as before, you can set an appropriate job number for the generated system adapted to your virtual machine capacity (replace by the correct number):
-~~~
+~~~bash
 ism settings -scmo -j8
 ~~~
 
 Just before to start the most exciting part, don't forget to copy the network information for the new system:
 
-~~~
+~~~bash
 sudo cp /etc/resolv.conf /mnt/ism/etc/resolv.conf
 ~~~
 
 We are ready now to switch to the secure mode and install the main base of the system:
 
-~~~
+~~~bash
 sudo ism settings -esm
 sudo ism software install systembase
 ~~~
@@ -325,7 +325,7 @@ By this options, you can select the **bootloader, kernel, init system, the used 
 
 First for each components, we will select the options we need/want.
 
-~~~
+~~~bash
 sudo ism software bootloader -eo grub
 sudo ism software grub -eo efibootmgr
 sudo ism software kernel -eo selinux-kernel
@@ -347,7 +347,7 @@ sudo ism software graphicalserver -eo wayland
 
 Now we can install the configuration we setup:
 
-~~~
+~~~bash
 sudo ism software install systembase-config
 ~~~
 
@@ -357,19 +357,19 @@ Now actually, you finished to install all needed softwares for the very first ba
 We are ready now to perform a chroot under the generated system to prepare the last details to be able to boot our new system properly.
 
 First, we will install in our new system **ism**. For that, first install the required dependencies:
-~~~
+~~~bash
 sudo ism software install crystal git
 ~~~
 
 Then we can chroot under our system:
 
-~~~
+~~~bash
 sudo chroot /mnt/ism
 ~~~
 
 Now clone the ism repository and then install it:
 
-~~~
+~~~bash
 git clone https://github.com/fulgurance/ism
 mv ism /usr/share/ism
 cd /usr/share/ism
