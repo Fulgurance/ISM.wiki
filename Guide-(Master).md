@@ -28,7 +28,7 @@ _**Just make sure to allocate enough memory: I advice 100GiB of storage and 16Gi
 We will start to check first if the system have the minimal requirements.
 Run in a terminal:
 
-~~~
+~~~bash
 cat > version-check.sh << "EOF"
 #!/bin/bash
 # Simple script to list version numbers of critical development tools
