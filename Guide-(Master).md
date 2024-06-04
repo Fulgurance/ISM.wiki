@@ -267,6 +267,7 @@ ism software install chrootbase
 ISM will calculate all the dependencies we need , and just enter **y** for yes and then press enter to start the installation of the main base.
 
 Then, install with sudo systembase with the pass2 option, and then disable the option:
+
 **Note: There is actually a bug with the current version when you enable and disable an option. So instead at the end of disabling the pass2, just delete the recorded settings:** ```sudo rm -rf /mnt/ism/etc/ism/softwares/SystemBase-Main```
 
 ~~~
