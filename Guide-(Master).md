@@ -115,7 +115,7 @@ And to finish, as root, run this command:
 
 _**Then, everytime you log in a terminal to use ISM, make sure to load the new ~/.bash_profile:**_
 ~~~bash
-source ~/.bash_profile
+username@hostname~ source ~/.bash_profile
 ~~~
 
 Generate the default directory where we will install the new system:
