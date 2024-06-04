@@ -348,19 +348,37 @@ Now we can install the configuration we setup:
 sudo ism software install systembase-config
 ~~~
 
-The Linux sources are installed in the path **/usr/src/**.
-
 Now actually, you finished to install all needed softwares for the very first base of your new linux system. 
 
-# Conclusion
-You can now chroot under the new generated system to finish to prepare the system, by create new user, create **/etc/default/grub** file, generate the bootloader with grub, create **/etc/fstab** file and activate the required services (via Openrc):
+## 4 - Preparation for chroot
+We are ready now to perform a chroot under the generated system to prepare the last details to be able to boot our new system properly.
+
+First, we will install in our new system **ism**. For that, first install the required dependencies:
 ~~~
-sudo chroot "/mnt/ism" /usr/bin/env -i   \
-    HOME=/root                  \
-    TERM="$TERM"                \
-    PS1='(ISM Chroot) \u:\w\$ ' \
-    PATH=/usr/bin:/usr/sbin     \
-    /bin/bash --login +h
+sudo ism software install crystal git
 ~~~
+
+Then we can chroot under our system:
+
+~~~
+sudo chroot /mnt/ism
+~~~
+
+Now clone the ism repository and then install it:
+
+~~~
+git clone https://github.com/fulgurance/ism
+mv ism /usr/share/ism
+cd /usr/share/ism
+crystal build Main.cr -o ism && cp ism /usr/bin/ism && rm ism && cd
+~~~
+
+The system is ready to setup the last things we need !
+
+## 5 - Last setup before reboot
+
+_**WORK IN PROGRESS**_
+
+#Conclusion
 
 _Enjoy !_
