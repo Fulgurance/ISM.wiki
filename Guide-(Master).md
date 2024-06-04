@@ -116,7 +116,7 @@ And to finish, as root, run this command:
 _**Then, everytime you log in a terminal to use ISM, make sure to load the new ~/.bash_profile:**_
 ~~~
 source ~/.bash_profile
-~<span style="color:blue">some *This is Blue italic.* text</span>
+~<span style="color:blue">some *This is Blue italic.* text</span>~
 ~~~
 
 Generate the default directory where we will install the new system:
