@@ -128,8 +128,8 @@ And make sure actually the path /mnt/ism is owned by you current user, not root:
 sudo chown -R username:username /mnt/ism
 ~~~
 
-_(Optional)_: You can change the path where you would like to install the new generated Linux system, it's not a problem. But if you do that , just make sure to change the path as well in the ~./bashrc you generated before, for the PATH variable, and as well in the future instructions when we will set the root path
-.
+_(Optional)_: You can change the path where you would like to install the new generated Linux system, it's not a problem. But if you do that , just make sure to change the path as well in the ~./bashrc you generated before, for the PATH variable, and as well in the future instructions when we will set the root path.
+
 To finish, make sure on the running system **crystal**,**meson**,**autoconf**,**automake**,**patch** and **git** are installed.
 
 ### ISM setup
@@ -169,7 +169,7 @@ sudo cp ism /usr/bin/ism && rm ism
 
 ### ISM configuration
 
-Before anything, we need to generate 2 required directories to make ISM work. That directories need to be owned by the current user.
+Before anything, we need to generate two required directories to make ISM work. That directories need to be owned by the current user.
 
 ~~~
 sudo mkdir -pv /etc/ism
@@ -178,7 +178,7 @@ sudo chown -R username:username /etc/ism
 sudo chown -R username:username /var/ism
 ~~~
 
-And then we need to temporary disable the secure mode to be able to create properly the cross toolchain:
+And then we need to temporary disable the **secure mode** to be able to create properly the cross toolchain:
 
 
 ~~~
@@ -187,7 +187,7 @@ sudo ism settings -dsm
 
 Now we will start to configure ISM to setup the root path, a proper make option to reduce the compilation time, open the ports we need to install the system base , synchronize them.
 
-**PLEASE NOTICE FROM NOW ALL COMMANDS WILL BE RUN AS NORMAL USER.**
+_**PLEASE NOTICE FROM NOW ALL COMMANDS WILL BE RUN AS NORMAL USER.**_
 
 So first , set the root path where we will install the new system:
 ~~~
@@ -267,6 +267,8 @@ ism software install chrootbase
 ISM will calculate all the dependencies we need , and just enter **y** for yes and then press enter to start the installation of the main base.
 
 Then, install with sudo systembase with the pass2 option, and then disable the option:
+**Note: There is actually a bug with the current version when you enable and disable an option. So instead at the end of disabling the pass2, just delete the recorded settings:** ```sudo rm -rf /mnt/ism/etc/ism/softwares/SystemBase-Main```
+
 ~~~
 ism software systembase -eo pass2
 sudo ism software install systembase
