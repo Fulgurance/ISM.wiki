@@ -344,6 +344,20 @@ sudo ism software @systembase-main:desktopenvironment -eo plasma-desktop
 sudo ism software @systembase-main:displaymanager -eo sddm
 sudo ism software @systembase-main:graphicalserver -eo xorg-server
 sudo ism software @systembase-main:graphicalserver -eo wayland
+sudo ism software @multimedialibraries-main:alsa-lib -eo elogind
+sudo ism software @graphicslibraries-main:libxkbcommon -eo wayland
+sudo ism software @graphicslibraries-main:libxkbcommon -eo wayland-protocols
+sudo ism software @networkingtools-main:modemmanager -eo elogind
+sudo ism software @security-main:polkit -eo elogind
+sudo ism software @utilities-main:udisks -eo btrfs-progs
+sudo ism software @utilities-main:udisks -eo dbus
+sudo ism software @utilities-main:udisks -eo dosfstools
+sudo ism software @utilities-main:udisks -eo elogind
+sudo ism software @graphicslibraries:gtk+ -eo wayland
+sudo ism software @graphicslibraries:gtk+ -eo wayland-protocols
+sudo ism software @xorgbase-main:xorg-server -eo wayland
+sudo ism software @xorgbase-main:xorg-server -eo wayland-protocols
+sudo ism software @xorgbase-main:xorg-server -eo xf86-input-libinput
 ~~~
 
 Now we can install the configuration we setup:
