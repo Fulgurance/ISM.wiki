@@ -342,7 +342,7 @@ sudo ism software @systembase-main:logger -eo sysklogd
 sudo ism software @systembase-main:windowmanager -eo kwin
 sudo ism software @systembase-main:desktopenvironment -eo plasma-desktop
 sudo ism software @systembase-main:displaymanager -eo sddm
-sudo ism software @systembase-main:graphicalserver -eo xorg
+sudo ism software @systembase-main:graphicalserver -eo xorg-server
 sudo ism software @systembase-main:graphicalserver -eo wayland
 ~~~
 
