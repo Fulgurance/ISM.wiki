@@ -408,6 +408,20 @@ ism software install @texteditors-main:nano \
                      @kdesoftwares-main:konsole
 ~~~
 
+Now we will enable the required services:
+
+~~~bash
+rc-update add acpid default
+rc-update add alsasound boot
+rc-update add networkmanager default
+rc-update add elogind boot
+rc-update add dbus default
+rc-update add display-manager default
+rc-update add udev sysinit
+rc-update add udev-trigger sysinit
+rc-update add chronyd default
+~~~
+
 # Conclusion
 
 _Enjoy !_
