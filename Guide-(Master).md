@@ -178,11 +178,12 @@ sudo chown -R username:username /etc/ism
 sudo chown -R username:username /var/ism
 ~~~
 
-And then we need to temporary disable the **secure mode** to be able to create properly the cross toolchain:
+And then we need to temporary disable the **secure mode** to be able to create properly the cross toolchain, and restore properly the rights:
 
 
 ~~~bash
 sudo ism settings -dsm
+sudo chown -R username:username /etc/ism
 ~~~
 
 Now we will start to configure ISM to setup the root path, a proper make option to reduce the compilation time, open the ports we need to install the system base , synchronize them.
@@ -261,7 +262,7 @@ In this section, we will start now to install the cross toolchain and some tempo
 
 Now, as a normal user, start to install the minimal stuff for a chroot under the new system:
 ~~~bash
-ism software install chrootbase
+ism software install @systembase-main:chrootbase
 ~~~
 
 ISM will calculate all the dependencies we need , and just enter **y** for yes and then press enter to start the installation of the main base.
@@ -271,9 +272,9 @@ Then, install with sudo systembase with the pass2 option, and then disable the o
 **Note: There is actually a bug with the current version when you enable and disable an option. So instead at the end of disabling the pass2, just delete the recorded settings:** ```sudo rm -rf /mnt/ism/etc/ism/softwares/SystemBase-Main```
 
 ~~~bash
-ism software systembase -eo pass2
-sudo ism software install systembase
-ism software systembase -do pass2
+ism software @systembase-main:systembase -eo pass2
+sudo ism software install @systembase-main:systembase
+ism software @systembase-main:systembase -do pass2
 ~~~
 
 ### Prepare the new system for the next installation step
@@ -313,7 +314,7 @@ We are ready now to switch to the secure mode and install the main base of the s
 
 ~~~bash
 sudo ism settings -esm
-sudo ism software install systembase
+sudo ism software install @systembase-main:systembase
 ~~~
 
 Then we can start to install a full plasma desktop environment.
@@ -326,29 +327,29 @@ By this options, you can select the **bootloader, kernel, init system, the used 
 First for each components, we will select the options we need/want.
 
 ~~~bash
-sudo ism software bootloader -eo grub
-sudo ism software grub -eo efibootmgr
-sudo ism software kernel -eo selinux-kernel
-sudo ism software init -eo openrc
-sudo ism software filesystem -eo dosfstools
-sudo ism software filesystem -eo btrfs-progs
-sudo ism software language -eo english
-sudo ism software timezone -eo europe
-sudo ism software europe -eo london
-sudo ism software shell -eo bash
-sudo ism software cron -eo cronie
-sudo ism software logger -eo sysklogd
-sudo ism software windowmanager -eo kwin
-sudo ism software desktopenvironment -eo plasma-desktop
-sudo ism software displaymanager -eo sddm
-sudo ism software graphicalserver -eo xorg
-sudo ism software graphicalserver -eo wayland
+sudo ism software @systembase-main:bootloader -eo grub
+sudo ism software @bootloaders-main:grub -eo efibootmgr
+sudo ism software @systembase-main:kernel -eo selinux-kernel
+sudo ism software @systembase-main:init -eo openrc
+sudo ism software @systembase-main:filesystem -eo dosfstools
+sudo ism software @systembase-main:filesystem -eo btrfs-progs
+sudo ism software @systembase-main:language -eo english
+sudo ism software @systembase-main:timezone -eo europe
+sudo ism software @systemtimezones-main:europe -eo london
+sudo ism software @systembase-main:shell -eo bash
+sudo ism software @systembase-main:cron -eo cronie
+sudo ism software @systembase-main:logger -eo sysklogd
+sudo ism software @systembase-main:windowmanager -eo kwin
+sudo ism software @systembase-main:desktopenvironment -eo plasma-desktop
+sudo ism software @systembase-main:displaymanager -eo sddm
+sudo ism software @systembase-main:graphicalserver -eo xorg
+sudo ism software @systembase-main:graphicalserver -eo wayland
 ~~~
 
 Now we can install the configuration we setup:
 
 ~~~bash
-sudo ism software install systembase-config
+sudo ism software install @systembase-main:systembase-config
 ~~~
 
 Now actually, you finished to install all needed softwares for the very first base of your new linux system. 
@@ -358,7 +359,7 @@ We are ready now to perform a chroot under the generated system to prepare the l
 
 First, we will install in our new system **ism**. For that, first install the required dependencies:
 ~~~bash
-sudo ism software install crystal git
+sudo ism software install @programminglanguages-main:crystal @programmingtools-main:git
 ~~~
 
 Then we can chroot under our system:
