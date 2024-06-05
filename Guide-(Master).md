@@ -422,6 +422,20 @@ rc-update add udev-trigger sysinit
 rc-update add chronyd default
 ~~~
 
+Then we will setup the bootloader:
+
+~~~bash
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=ISM
+grub-mkconfig -o /boot/grub/grub.cfg
+~~~
+
+And finally create a new user:
+
+~~~bash
+useradd -m -G wheel,video,plugdev ism
+passwd ism
+~~~
+
 # Conclusion
 
 _Enjoy !_
