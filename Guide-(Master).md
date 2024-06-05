@@ -274,7 +274,7 @@ Then, install with sudo systembase with the pass2 option, and then disable the o
 ~~~bash
 ism software @systembase-main:systembase -eo pass2
 sudo ism software install @systembase-main:systembase
-ism software @systembase-main:systembase -do pass2
+sudo ism software @systembase-main:systembase -do pass2
 ~~~
 
 ### Prepare the new system for the next installation step
@@ -296,12 +296,12 @@ Now we can start to install the last required softwares for the system base.
 
 First we can enable the installation by chroot, because the generated system now have the minimal requirements for that.
 ~~~bash
-ism settings -eibc
+sudo ism settings -eibc
 ~~~
 
 _(Optional)_: Again as before, you can set an appropriate job number for the generated system adapted to your virtual machine capacity (replace by the correct number):
 ~~~bash
-ism settings -scmo -j8
+sudo ism settings -scmo -j8
 ~~~
 
 Just before to start the most exciting part, don't forget to copy the network information for the new system:
