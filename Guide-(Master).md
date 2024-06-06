@@ -484,4 +484,7 @@ DISPLAYMANAGER="sddm"
 
 # Conclusion
 
+As you can see now, even the project is still in test, bit experimental at some part, it start to be really usable.
+I hope you will appreciate the work already done.
+
 _Enjoy !_
