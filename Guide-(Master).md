@@ -406,6 +406,22 @@ ism software install @texteditors-main:nano \
                      @kdesoftwares-main:konsole
 ~~~
 
+Now we will configure few things we will need. Uncomment that line in the file **/etc/sudoers**
+
+```
+Defaults    secure_path = /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+```
+
+**Then configure the file /etc/fstab (this step depend how your partition the new system)**.
+The following text is just an example:
+
+```
+# <fs>                  <mountpoint>    <type>          <opts>                                          <dump/pass>
+
+/dev/sda1               /boot           btrfs           defaults                                        0    2
+/dev/sda2               /               btrfs           defaults                                        0    1
+```
+
 Now we will enable the required services:
 
 ~~~bash
@@ -420,19 +436,51 @@ rc-update add udev-trigger sysinit
 rc-update add chronyd default
 ~~~
 
-Then we will setup the bootloader:
+Then we will setup the bootloader.
+First we will need to configure the kernel.
+
+```
+cd /usr/src/selinux-kernel-6.9.0 && make menuconfig
+```
+When you are happy with the configuration, now you can start to build it (substitute the number by the appropriate one for your virtual machine):
+
+```
+make -j8 modules_prepare && make -j8 && make -j8 modules_install && make -j8 install
+```
+
+Now we will install the bootloader:
 
 ~~~bash
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=ISM
-grub-mkconfig -o /boot/grub/grub.cfg
 ~~~
 
-And finally create a new user:
+Setup the **/etc/default/grub** file according to your partition scheme.
+This is the minimal variables you will need to set (this is just an example):
+
+```
+GRUB_DISTRIBUTOR="ISM"
+GRUB_CMDLINE_LINUX_DEFAULT="root=/dev/sda2 root_trim=yes selinux=0 enforcing=0 quiet"
+GRUB_GFXPAYLOAD_LINUX=keep
+```
+
+Then we can finally build the grub configuration:
+
+```
+grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+And finally create a new user in the required groups to run sudo and use plasma properly:
 
 ~~~bash
 useradd -m -G wheel,video,plugdev ism
 passwd ism
 ~~~
+
+And now before the reboot, just set the default display manager for your system in the file **/etc/conf.d/display-manager**:
+
+```
+DISPLAYMANAGER="sddm"
+```
 
 # Conclusion
 
