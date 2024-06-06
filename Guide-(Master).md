@@ -408,14 +408,14 @@ ism software install @texteditors-main:nano \
 
 Now we will configure few things we will need. Uncomment that line in the file **/etc/sudoers**
 
-```
+```bash
 Defaults    secure_path = /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ```
 
 **Then configure the file /etc/fstab (this step depend how your partition the new system)**.
 The following text is just an example:
 
-```
+```bash
 # <fs>                  <mountpoint>    <type>          <opts>                                          <dump/pass>
 
 /dev/sda1               /boot           btrfs           defaults                                        0    2
@@ -439,14 +439,15 @@ rc-update add chronyd default
 Then we will setup the bootloader.
 First we will need to configure the kernel.
 
-```
+~~~bash
 cd /usr/src/selinux-kernel-6.9.0 && make menuconfig
-```
+~~~
+
 When you are happy with the configuration, now you can start to build it (substitute the number by the appropriate one for your virtual machine):
 
-```
+~~~bash
 make -j8 modules_prepare && make -j8 && make -j8 modules_install && make -j8 install
-```
+~~~
 
 Now we will install the bootloader:
 
@@ -457,17 +458,17 @@ grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=ISM
 Setup the **/etc/default/grub** file according to your partition scheme.
 This is the minimal variables you will need to set (this is just an example):
 
-```
+~~~bash
 GRUB_DISTRIBUTOR="ISM"
 GRUB_CMDLINE_LINUX_DEFAULT="root=/dev/sda2 root_trim=yes selinux=0 enforcing=0 quiet"
 GRUB_GFXPAYLOAD_LINUX=keep
-```
+~~~
 
 Then we can finally build the grub configuration:
 
-```
+~~~bash
 grub-mkconfig -o /boot/grub/grub.cfg
-```
+~~~
 
 And finally create a new user in the required groups to run sudo and use plasma properly:
 
@@ -478,9 +479,9 @@ passwd ism
 
 And now before the reboot, just set the default display manager for your system in the file **/etc/conf.d/display-manager**:
 
-```
+~~~bash
 DISPLAYMANAGER="sddm"
-```
+~~~
 
 # Conclusion
 
