@@ -351,8 +351,8 @@ sudo ism software @utilities-main:udisks -eo btrfs-progs
 sudo ism software @utilities-main:udisks -eo dbus
 sudo ism software @utilities-main:udisks -eo dosfstools
 sudo ism software @utilities-main:udisks -eo elogind
-sudo ism software @graphicslibraries:gtk+ -eo wayland
-sudo ism software @graphicslibraries:gtk+ -eo wayland-protocols
+sudo ism software @graphicslibraries-main:gtk+ -eo wayland
+sudo ism software @graphicslibraries-main:gtk+ -eo wayland-protocols
 sudo ism software @xorgbase-main:xorg-server -eo wayland
 sudo ism software @xorgbase-main:xorg-server -eo wayland-protocols
 sudo ism software @xorgbase-main:xorg-server -eo xf86-input-libinput
