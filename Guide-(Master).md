@@ -346,7 +346,6 @@ sudo ism software @systembase-main:graphicalserver -eo xorg-server
 sudo ism software @systembase-main:graphicalserver -eo wayland
 sudo ism software @multimedialibraries-main:alsa-lib -eo elogind
 sudo ism software @graphicslibraries-main:libxkbcommon -eo wayland
-sudo ism software @graphicslibraries-main:libxkbcommon -eo wayland-protocols
 sudo ism software @networkingtools-main:modemmanager -eo elogind
 sudo ism software @security-main:polkit -eo elogind
 sudo ism software @utilities-main:udisks -eo btrfs-progs
