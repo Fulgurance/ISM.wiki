@@ -408,10 +408,12 @@ ism software install @texteditors-main:nano \
                      @kdesoftwares-main:konsole
 ~~~
 
-Now we will configure few things we will need. Uncomment that line in the file **/etc/sudoers**
+Now we will configure few things we will need. Uncomment these lines in the file **/etc/sudoers**
 
 ```bash
 Defaults    secure_path = /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+%wheel  ALL=(ALL)       ALL
 ```
 
 **Then configure the file /etc/fstab (this step depend how your partition the new system)**.
