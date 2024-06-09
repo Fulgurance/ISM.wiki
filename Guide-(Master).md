@@ -372,8 +372,7 @@ We are ready now to perform a chroot under the generated system to prepare the l
 
 First, we will install in our new system **ism**. For that, first install the required dependencies:
 ~~~bash
-sudo ism software install @programminglanguages-main:crystal \ 
-                          @programmingtools-main:git
+sudo ism software install @programminglanguages-main:crystal @programmingtools-main:git
 ~~~
 
 Mount the uefi partition:
