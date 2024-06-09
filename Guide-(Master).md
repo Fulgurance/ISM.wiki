@@ -376,6 +376,12 @@ sudo ism software install @programminglanguages-main:crystal \
                           @programmingtools-main:git
 ~~~
 
+Mount the uefi partition:
+
+~~~bash
+sudo mount -t efivarfs none /mnt/ism/sys/firmware/efi/efivars
+~~~
+
 Then we can chroot under our system:
 
 ~~~bash
