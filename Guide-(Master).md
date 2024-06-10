@@ -431,6 +431,11 @@ The following text is just an example:
 /dev/sda2               /               btrfs           defaults                                        0    1
 ```
 
+Set the hostname in /etc/conf.d/hostname:
+~~~bash
+hostname="hostname"
+~~~
+
 Now we will enable the required services:
 
 ~~~bash
