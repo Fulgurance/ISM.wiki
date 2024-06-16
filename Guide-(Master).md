@@ -197,7 +197,7 @@ ism settings -srp /mnt/ism
 
 _(Optional)_: Set an appropriate job number, adapted to your virtual machine capacity (replace by the correct number):
 ~~~bash
-ism settings -smo -j8
+ism settings -ssmo -j8
 ~~~
 
 Now open the required ports we need:
