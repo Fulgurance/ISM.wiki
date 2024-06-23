@@ -335,7 +335,6 @@ First for each components, we will select the options we need/want.
 ~~~bash
 sudo ism software @systembase-main:bootloader -eo grub
 sudo ism software @bootloaders-main:grub -eo efibootmgr
-sudo ism software @systembase-main:kernel -eo selinux-kernel
 sudo ism software @systembase-main:init -eo openrc
 sudo ism software @systembase-main:filesystem -eo dosfstools
 sudo ism software @systembase-main:filesystem -eo btrfs-progs
@@ -416,7 +415,8 @@ ism software install @texteditors-main:nano \
                      @fonts-main:dejavu-fonts-ttf \
                      @multimediasoftwares-main:alsa-utils \
                      @security-main:sudo \
-                     @kdesoftwares-main:konsole
+                     @kdesoftwares-main:konsole \
+                     @utilities-main:bc
 ~~~
 
 Now we will configure few things we will need. Uncomment these lines in the file **/etc/sudoers**
@@ -460,7 +460,7 @@ Then we will setup the bootloader.
 First we will need to configure the kernel.
 
 ~~~bash
-cd /usr/src/selinux-kernel-6.9.0 && make menuconfig
+cd /usr/src/main-kernel-sources && make menuconfig
 ~~~
 
 When you are happy with the configuration, now you can start to build it (substitute the number by the appropriate one for your virtual machine):
