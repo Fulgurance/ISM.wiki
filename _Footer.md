@@ -1,5 +1,5 @@
 This is the main page of the ISM wiki.
 
-**You will found here the Wiki pages of the main releases:**
+**You will find here all project documentations:**
 
 * [ISM Wiki - Master](https://github.com/Fulgurance/ISM/wiki/Guide-(Master))
