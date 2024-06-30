@@ -4,6 +4,7 @@
 This is the very last guide of ISM usage.
 
 This documentation focus on the master branch version and help actually the tester to setup a good environment to test the last software features.
+
 Please, contribute to ISM by testing it in a virtual machine and report found bugs.
 
 _If you have as well any suggestions about the project, to improve it, feel free !_
@@ -12,20 +13,21 @@ _If you have as well any suggestions about the project, to improve it, feel free
 ***
 
 ## 2 - Setup
-Actually all test was performed under virtual machine with _VirtualBox_.
-It's up to you about the hypervisor, but I am not aware about the bugs you can have.
+All test are perform under a virtual machine with _VirtualBox_.
 
-First start a new virtual machine with your favourite Linux LiveCD. I recommend you to use a liveCD with a graphical environment
+First start a new virtual machine with any Linux LiveCD. Will be easier with a graphical environment.
 
 _Normally, all distributions can do the job, but it's possible some of them will require bit more effort to setup properly the environment_
 
-_**Just make sure to allocate enough memory: I advice 100GiB of storage and 16GiB of RAM**_.
+_**Minimal hardware requirements**_.:
+* 100GiB of storage
+* 16GiB of RAM
 
-**_Make sure as well the current user have sudo access._**
+**_The current user should have sudo access._**
 
 ### System setup
 
-Start to check first if the system have the minimal requirements. Normally should not be a big deal, because most of that command are normally available by default in all linux distributions.
+Start to check first if the system have the minimal software requirements. Normally should not be a big deal, because most of that command are normally available by default in all linux distributions.
 
 **Needed commands/programs:**
 
