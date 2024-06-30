@@ -70,10 +70,6 @@ And make sure actually the path /mnt/ism is owned by you current user, not root:
 sudo chown -R username:username /mnt/ism
 ~~~
 
-_(Optional)_: You can change the path where you would like to install the new generated Linux system, it's not a problem. But if you do that , just make sure to change the path as well in the ~./bashrc you generated before, for the PATH variable, and as well in the future instructions when we will set the root path.
-
-To finish, make sure on the running system **crystal**,**meson**,**autoconf**,**automake**,**patch** and **git** are installed.
-
 ### ISM setup
 
 First clone the ISM repository:
