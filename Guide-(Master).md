@@ -28,7 +28,9 @@ _**Just make sure to allocate enough memory: I advice 100GiB of storage and 16Gi
 Start to check first if the system have the minimal requirements. Normally should not be a big deal, because most of that command are normally available by default in all linux distributions.
 
 **Needed commands/programs:**
+~~~
 Bash, Binutils, Bison, Yacc, Bzip2, Coreutils, Diff, Find, Gawk, Awk, Gcc, G++, Ldd, Cat, Grep, Gzip, M4, Make, Patch, Perl, Python3, Sed, Tar, Makeinfo, Xz, Crystal, Autoconf, Automake, Bison, Meson, Git.
+~~~
 
 At the end of your **~/.bash_profile**, add the following line:
 ~~~bash
