@@ -5,11 +5,6 @@ This is the very last guide of ISM usage.
 
 This documentation focus on the master branch version and help actually the tester to setup a good environment to test the last software features.
 
-Please, contribute to ISM by testing it in a virtual machine and report found bugs.
-
-_If you have as well any suggestions about the project, to improve it, feel free !_
-
-
 ***
 
 ## 2 - Setup
