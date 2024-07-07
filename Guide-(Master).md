@@ -420,7 +420,7 @@ GRUB_GFXPAYLOAD_LINUX=keep
 Name the generated boot files and copy the current kernel config into /boot:
 
 ~~~bash
-cd /boot && sudo mv System.map System.map-linux-6.9.0 && sudo mv vmlinuz vmlinuz-linux-6.9.0 && sudo cp /usr/src/selinux-kernel-6.9.0/.config /boot/config-linux-6.9.0
+cd /boot && sudo mv System.map System.map-linux-6.9.0 && sudo mv vmlinuz vmlinuz-linux-6.9.0 && sudo cp /usr/src/main-kernel-sources/.config /boot/config-linux-6.9.0
 ~~~
 
 Then we can finally build the grub configuration:
