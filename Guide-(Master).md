@@ -423,7 +423,7 @@ Name the generated boot files and copy the current kernel config into /boot:
 cd /boot && sudo mv System.map System.map-linux-6.9.0 && sudo mv vmlinuz vmlinuz-linux-6.9.0 && sudo cp /usr/src/main-kernel-sources/.config /boot/config-linux-6.9.0
 ~~~
 
-### **OPTIONAL**
+### **(Optional: Initramfs)**
 
 If it is required for your system, you can generate an initramfs with dracut:
 
