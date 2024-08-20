@@ -90,7 +90,7 @@ cd /usr/share/ism
 
 And build it:
 ~~~bash
-crystal build Main.cr -o ism
+crystal build --release Main.cr -o ism
 ~~~
 
 Then, as root, copy it to /usr/bin and clean the current directory:
