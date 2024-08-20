@@ -135,6 +135,7 @@ ism settings -ssmo -j8
 
 Now open the required ports we need:
 ~~~bash
+ism port open https://github.com/Fulgurance/Firmwares-Main
 ism port open https://github.com/Fulgurance/Utilities-Main
 ism port open https://github.com/Fulgurance/DisplayManagers-Main
 ism port open https://github.com/Fulgurance/Shells-Main
