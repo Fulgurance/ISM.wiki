@@ -26,7 +26,7 @@ Start to check first if the system have the minimal software requirements. Norma
 
 **Needed commands/programs:**
 
-* Bash, Binutils, Bison, Yacc, Bzip2, Coreutils, Diff, Find, Gawk, Awk, Gcc, G++, Ldd, Cat, Grep, Gzip, M4, Make, Patch, Perl, Python3, Sed, Tar, Makeinfo, Xz, Crystal, Autoconf, Automake, Meson, Git
+* Bash, Binutils, Bison, Yacc, Bzip2, Coreutils, Diff, Find, Gawk, Awk, Gcc, G++, Ldd, Cat, Grep, Gzip, M4, Make, Patch, Perl, Python3, Sed, Tar, Makeinfo, Xz, Crystal, Autoconf, Automake, Meson, Git, Pkg-Config, Tzdata, Libpcre2 Libevent, Libyaml, Libgmp, Libssl, Libxml2, Libz 
 
 
 At the end of your **~/.bash_profile**, add the following line:
