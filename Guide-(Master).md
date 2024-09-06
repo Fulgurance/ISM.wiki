@@ -372,7 +372,7 @@ The following text is just an example:
 
 Set the hostname in **/etc/hostname**:
 ~~~bash
-hostname="hostname"
+hostname
 ~~~
 
 Now we will enable the required services:
