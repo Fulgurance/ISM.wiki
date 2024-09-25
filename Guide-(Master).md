@@ -331,7 +331,7 @@ Now clone the ism repository and then install it:
 git clone https://github.com/fulgurance/ism
 mv ism /usr/share/ism
 cd /usr/share/ism
-crystal build Main.cr -o ism && cp ism /usr/bin/ism && rm ism && cd
+crystal build --release Main.cr -o ism && cp ism /usr/bin/ism && rm ism && cd
 ~~~
 
 The system is ready to setup the last things we need !
