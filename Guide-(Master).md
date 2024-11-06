@@ -281,7 +281,7 @@ sudo ism software @systembase-main:logger -eo sysklogd
 sudo ism software @systembase-main:windowmanager -eo kwin
 sudo ism software @systembase-main:desktopenvironment -eo plasma-desktop
 sudo ism software @systembase-main:displaymanager -eo sddm
-sudo ism software @systembase-main:graphicalserver -eo xorg-server
+sudo ism software @systembase-main:graphicalserver -eo xwayland
 sudo ism software @systembase-main:graphicalserver -eo wayland
 sudo ism software @multimedialibraries-main:alsa-lib -eo elogind
 sudo ism software @graphicslibraries-main:libxkbcommon -eo wayland
