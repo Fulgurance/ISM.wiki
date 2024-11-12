@@ -293,8 +293,6 @@ sudo ism software @utilities-main:udisks -eo dosfstools
 sudo ism software @utilities-main:udisks -eo elogind
 sudo ism software @graphicslibraries-main:gtk -eo wayland
 sudo ism software @graphicslibraries-main:gtk -eo wayland-protocols
-sudo ism software @xorgbase-main:xorg-server -eo xwayland
-sudo ism software @xorgbase-main:xorg-server -eo xf86-input-libinput
 ~~~
 
 Now we can install the configuration we setup:
