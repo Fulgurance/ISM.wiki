@@ -412,7 +412,7 @@ GRUB_GFXPAYLOAD_LINUX=keep
 Name the generated boot files and copy the current kernel config into /boot:
 
 ~~~bash
-cd /boot && sudo mv System.map System.map-linux-6.9.0 && sudo mv vmlinuz vmlinuz-linux-6.9.0 && sudo cp /usr/src/main-kernel-sources/.config /boot/config-linux-6.9.0
+cd /boot && sudo mv System.map System.map-linux-6.11.0 && sudo mv vmlinuz vmlinuz-linux-6.11.0 && sudo cp /usr/src/main-kernel-sources/.config /boot/config-linux-6.11.0
 ~~~
 
 ### **(Optional: Initramfs)**
@@ -421,7 +421,17 @@ If it is required for your system, you can generate an initramfs with dracut:
 
 ~~~bash
 ism software install @bootloaders-main:dracut
-dracut --force --kver=6.9.0 /boot/initramfs-6.9.0.img
+dracut --force --kver=6.11.0 /boot/initramfs-6.11.0.img
+~~~
+
+
+### **(Optional: Enable lvm and encryption at boot)**
+
+If it is required for your system, you can enable encryption via dmcrypt and lvm support at boot time:
+
+~~~bash
+rc-update add lvm boot
+rc-update add dmcrypt boot
 ~~~
 
 Then we can finally build the grub configuration:
