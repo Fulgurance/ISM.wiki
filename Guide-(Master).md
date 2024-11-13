@@ -31,7 +31,7 @@ Start to check first if the system have the minimal software requirements. Norma
 
 At the end of your **~/.bash_profile**, add the following line:
 ~~~bash
-exec env -i HOME=$HOME TERM=$TERM PS1='\u:\w\$ ' /bin/bash
+exec env -i CRYSTAL_WORKERS=$(nproc) HOME=$HOME TERM=$TERM PS1='\u:\w\$ ' /bin/bash
 ~~~
 
 The same for the **~/.bashrc** file:
