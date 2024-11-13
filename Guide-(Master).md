@@ -347,7 +347,9 @@ ism software install @texteditors-main:nano \
                      @multimediasoftwares-main:alsa-utils \
                      @security-main:sudo \
                      @kdesoftwares-main:konsole \
-                     @utilities-main:bc
+                     @utilities-main:bc \
+                     @utilities-main:upower \
+                     @utilities-main:tlp
 ~~~
 
 **Then configure the file /etc/fstab (this step depend how your partition the new system)**.
@@ -369,8 +371,11 @@ Now we will enable the required services:
 
 ~~~bash
 rc-update add acpid default
+rc-update add tlp default
 rc-update add sysklogd boot
 rc-update add alsasound boot
+rc-update add dhcpcd default
+rc-update add wpa-supplicant default
 rc-update add networkmanager default
 rc-update add elogind boot
 rc-update add dbus default
