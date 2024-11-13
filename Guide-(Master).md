@@ -369,6 +369,7 @@ Now we will enable the required services:
 
 ~~~bash
 rc-update add acpid default
+rc-update add sysklogd boot
 rc-update add alsasound boot
 rc-update add networkmanager default
 rc-update add elogind boot
