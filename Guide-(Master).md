@@ -349,7 +349,8 @@ ism software install @texteditors-main:nano \
                      @kdesoftwares-main:konsole \
                      @utilities-main:bc \
                      @utilities-main:upower \
-                     @utilities-main:tlp
+                     @utilities-main:tlp \
+                     @utilities-main:acpid
 ~~~
 
 **Then configure the file /etc/fstab (this step depend how your partition the new system)**.
