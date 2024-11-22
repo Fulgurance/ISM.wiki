@@ -31,7 +31,7 @@ Start to check first if the system have the minimal software requirements. Norma
 
 At the end of your **~/.bash_profile**, add the following line:
 ~~~bash
-exec env -i CRYSTAL_WORKERS=$(nproc) HOME=$HOME TERM=$TERM PS1='\u:\w\$ ' /bin/bash
+exec env -i HOME=$HOME TERM=$TERM PS1='\u:\w\$ ' /bin/bash
 ~~~
 
 The same for the **~/.bashrc** file:
@@ -350,7 +350,8 @@ ism software install @texteditors-main:nano \
                      @utilities-main:bc \
                      @utilities-main:upower \
                      @utilities-main:tlp \
-                     @utilities-main:acpid
+                     @utilities-main:acpid \
+                     @utilities-main:power-profiles-daemon
 ~~~
 
 **Then configure the file /etc/fstab (this step depend how your partition the new system)**.
@@ -384,6 +385,7 @@ rc-update add display-manager default
 rc-update add udev sysinit
 rc-update add udev-trigger sysinit
 rc-update add chronyd default
+rc-update add power-profiles-daemon default
 ~~~
 
 Then we will setup the bootloader.
