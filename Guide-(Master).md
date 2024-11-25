@@ -180,6 +180,7 @@ ism port open https://github.com/Fulgurance/SystemLanguages-Main
 ism port open https://github.com/Fulgurance/SystemTimezones-Main
 ism port open https://github.com/Fulgurance/WebBrowsers-Main
 ism port open https://github.com/Fulgurance/VirtualizationSoftwares-Main
+ism port open https://github.com/Fulgurance/QtLibraries-Main
 ~~~
 
 Now we can synchronize the remotely ports:
