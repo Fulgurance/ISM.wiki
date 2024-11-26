@@ -288,7 +288,7 @@ sudo ism software @systembase-main:graphicalserver -eo xorg-server
 sudo ism software @multimedialibraries-main:alsa-lib -eo elogind
 sudo ism software @xorgbase-main:libxkbcommon -eo wayland
 sudo ism software @networkingtools-main:modemmanager -eo elogind
-sudo ism software @security-main:polkit -eo elogind
+sudo ism software @securitysoftwares-main:polkit -eo elogind
 sudo ism software @utilities-main:udisks -eo btrfs-progs
 sudo ism software @utilities-main:udisks -eo dbus
 sudo ism software @utilities-main:udisks -eo dosfstools
