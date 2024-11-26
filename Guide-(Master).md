@@ -284,6 +284,7 @@ sudo ism software @systembase-main:desktopenvironment -eo plasma-desktop
 sudo ism software @systembase-main:displaymanager -eo sddm
 sudo ism software @systembase-main:graphicalserver -eo xwayland
 sudo ism software @systembase-main:graphicalserver -eo wayland
+sudo ism software @systembase-main:graphicalserver -eo xorg-server
 sudo ism software @multimedialibraries-main:alsa-lib -eo elogind
 sudo ism software @xorgbase-main:libxkbcommon -eo wayland
 sudo ism software @networkingtools-main:modemmanager -eo elogind
