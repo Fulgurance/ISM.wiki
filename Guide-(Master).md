@@ -347,7 +347,7 @@ ism software install @texteditors-main:nano \
                      @utilities-main:chrony \
                      @fonts-main:dejavu-fonts-ttf \
                      @multimediasoftwares-main:alsa-utils \
-                     @security-main:sudo \
+                     @securitysoftwares-main:sudo \
                      @kdesoftwares-main:konsole \
                      @utilities-main:bc \
                      @utilities-main:upower \
