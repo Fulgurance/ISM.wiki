@@ -260,9 +260,9 @@ sudo ism software install @systembase-main:systembase
 
 Then we can start to install a full plasma desktop environment.
 
-The main configuration is managed by a virtual software called **Systembase-Config**.
+The main configuration is managed by a virtual software called **SystemConfiguration**.
 
-**Systembase-Config** have as options other virtual softwares those manage the main components of the system.
+**SystemConfiguration** have as options other virtual softwares those manage the main components of the system.
 By this options, you can select the **bootloader, kernel, init system, the used filesystems, languages, timezones, shells, loggers, crons, windowmanagers, desktop environments, display managers** and graphical **servers**.
 
 First for each components, we will select the options we need/want.
@@ -300,7 +300,7 @@ sudo ism software @graphicslibraries-main:gtk -eo wayland-protocols
 Now we can install the configuration we setup:
 
 ~~~bash
-sudo ism software install @systembase-main:systembase-config
+sudo ism software install @systembase-main:systemconfiguration
 ~~~
 
 Now actually, you finished to install all needed softwares for the very first base of your new linux system. 
