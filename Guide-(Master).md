@@ -450,8 +450,8 @@ grub-mkconfig -o /boot/grub/grub.cfg
 And finally create a new user in the required groups to run sudo and use plasma properly:
 
 ~~~bash
-useradd -m -G wheel,video,plugdev ism
-passwd ism
+useradd -m -G wheel,video,plugdev fulgurance
+passwd fulgurance
 ~~~
 
 And now before the reboot, just set the default display manager for your system in the file **/etc/conf.d/display-manager**:
