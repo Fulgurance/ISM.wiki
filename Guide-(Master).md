@@ -419,7 +419,7 @@ GRUB_GFXPAYLOAD_LINUX=keep
 Name the generated boot files and copy the current kernel config into /boot:
 
 ~~~bash
-cd /boot && sudo mv System.map System.map-linux-6.11.0 && sudo mv vmlinuz vmlinuz-linux-6.11.0 && sudo cp /usr/src/main-kernel-sources/.config /boot/config-linux-6.11.0
+cd /boot && mv System.map System.map-linux-6.11.0 && mv vmlinuz vmlinuz-linux-6.11.0 && cp /usr/src/main-kernel-sources/.config /boot/config-linux-6.11.0
 ~~~
 
 ### **(Optional: Initramfs)**
