@@ -342,14 +342,12 @@ First under the chroot, we will install few softwares we will need.
 
 ~~~bash
 ism software install @texteditors-main:nano \
-                     @utilities-main:kbd \
                      @networkingtools-main:iproute2 \
                      @utilities-main:chrony \
                      @fonts-main:dejavu-fonts-ttf \
                      @multimediasoftwares-main:alsa-utils \
                      @securitysoftwares-main:sudo \
                      @kdesoftwares-main:konsole \
-                     @utilities-main:bc \
                      @utilities-main:upower \
                      @utilities-main:tlp \
                      @utilities-main:acpid \
