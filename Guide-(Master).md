@@ -100,6 +100,7 @@ sudo cp ism /usr/bin/ism && rm ism
 ***
 
 **BEFORE THE NEXT STEP, FORMAT AND MOUNT THE PARTITION YOU NEED IN /mnt/ism**
+
 **_Apart of the /boot/efi directory, all files and directories in /mnt/ism should be owned by the current user, not root._**
 
 ***
