@@ -97,8 +97,11 @@ Then, as root, copy it to /usr/bin and clean the current directory:
 ~~~bash
 sudo cp ism /usr/bin/ism && rm ism
 ~~~
+***
 
-**BEFORE THE NEXT STEWP, FORMAT AND MOUNT THE PARTITION YOU NEED IN /mnt/ism**
+**BEFORE THE NEXT STEP, FORMAT AND MOUNT THE PARTITION YOU NEED IN /mnt/ism**
+
+***
 
 ### ISM configuration
 
