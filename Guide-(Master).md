@@ -154,7 +154,6 @@ ism port open https://github.com/Fulgurance/ProgrammingTools-Main
 ism port open https://github.com/Fulgurance/MultimediaSoftwares-Main
 ism port open https://github.com/Fulgurance/NetworkingLibraries-Main
 ism port open https://github.com/Fulgurance/GraphicsLibraries-Main
-ism port open https://github.com/Fulgurance/NetworkingTools-Main
 ism port open https://github.com/Fulgurance/Bootloaders-Main
 ism port open https://github.com/Fulgurance/Fonts-Main
 ism port open https://github.com/Fulgurance/Kernels-Main
@@ -163,7 +162,6 @@ ism port open https://github.com/Fulgurance/FileSystems-Main
 ism port open https://github.com/Fulgurance/MultimediaLibraries-Main
 ism port open https://github.com/Fulgurance/SystemBase-Main
 ism port open https://github.com/Fulgurance/SecuritySoftwares-Main
-ism port open https://github.com/Fulgurance/NetworkingTools-Extra
 ism port open https://github.com/Fulgurance/NetworkingSoftwares-Main
 ism port open https://github.com/Fulgurance/Archivers-Main
 ism port open https://github.com/Fulgurance/Xml-Main
@@ -174,7 +172,6 @@ ism port open https://github.com/Fulgurance/Terminals-Main
 ism port open https://github.com/Fulgurance/KdeBase-Main
 ism port open https://github.com/Fulgurance/InputDrivers-Main
 ism port open https://github.com/Fulgurance/InputDriverLibraries-Main
-ism port open https://github.com/Fulgurance/GraphicsTools-Main
 ism port open https://github.com/Fulgurance/Sgml-Main
 ism port open https://github.com/Fulgurance/Shells-Extra
 ism port open https://github.com/Fulgurance/DatabaseLibraries-Main
@@ -292,7 +289,7 @@ sudo ism software @systembase-main:graphicalserver -eo wayland
 sudo ism software @systembase-main:graphicalserver -eo xorg-server
 sudo ism software @multimedialibraries-main:alsa-lib -eo elogind
 sudo ism software @xorgbase-main:libxkbcommon -eo wayland
-sudo ism software @networkingtools-main:modemmanager -eo elogind
+sudo ism software @networkingsoftwares-main:modemmanager -eo elogind
 sudo ism software @securitysoftwares-main:polkit -eo elogind
 sudo ism software @utilities-main:udisks -eo btrfs-progs
 sudo ism software @utilities-main:udisks -eo dbus
@@ -347,7 +344,7 @@ First under the chroot, we will install few softwares we will need.
 
 ~~~bash
 ism software install @texteditors-main:nano \
-                     @networkingtools-main:iproute2 \
+                     @networkingsoftwares-main:iproute2 \
                      @utilities-main:chrony \
                      @fonts-main:dejavu-fonts-ttf \
                      @multimediasoftwares-main:alsa-utils \
