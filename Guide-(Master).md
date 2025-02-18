@@ -312,13 +312,19 @@ cd /boot && mv System.map System.map-linux-6.11.0 && mv vmlinuz vmlinuz-linux-6.
 
 ### **(Optional: Initramfs)**
 
-If it is required for your system, you can generate an initramfs with dracut:
+If it is required for your system, you can generate an initramfs, like to unlock encrypted filesystem for example:
 
+**With Ugrd (Recommended):**
+~~~bash
+ism software install @bootloaders-main:ugrd
+ugrd --force-out /boot/initramfs-6.11.0.cpio.xz
+~~~
+
+**With Dracut:**
 ~~~bash
 ism software install @bootloaders-main:dracut
 dracut --force --kver=6.11.0 /boot/initramfs-6.11.0.img
 ~~~
-
 
 ### **(Optional: Enable lvm and encryption at boot)**
 
