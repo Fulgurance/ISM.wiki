@@ -36,10 +36,12 @@ PATH=/mnt/ism/tools/bin:$PATH
 export LC_ALL PATH
 ~~~
 
-_**Then, everytime you log in a terminal to use ISM, make sure to load the new ~/.bash_profile:**_
+_**Then, everytime you log in a terminal to use ISM, make sure the file ~/.bash_profile is loaded:**_
 ~~~bash
 source ~/.bash_profile
 ~~~
+
+***
 
 **BEFORE THE NEXT STEP, FORMAT AND MOUNT THE PARTITION YOU NEED IN /mnt/ism**
 
