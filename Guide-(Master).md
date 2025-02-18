@@ -12,7 +12,7 @@ All tests are performed under a virtual machine with _VirtualBox_.
 
 First start a new virtual machine with the ISM Live CD now available. It is designed with all tools you need to start properly and save your time.
 
-**ISO:** [LiveCD-ISM-20250218.iso (x86_64) 4.3GiB](https://ism-mirror.co.uk/livecd/livecd-ism-20250218.iso)
+**ISO:** [LiveCD-ISM-20250218.iso (x86_64)](https://ism-mirror.co.uk/livecd/livecd-ism-20250218.iso)
 
 _**Minimal hardware requirements**_.:
 * 100GiB of storage
