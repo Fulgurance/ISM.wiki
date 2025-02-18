@@ -8,33 +8,24 @@ This documentation focus on the master branch version and help actually the test
 ***
 
 ## 2 - Setup
-All test are perform under a virtual machine with _VirtualBox_.
+All tests are performed under a virtual machine with _VirtualBox_.
 
-First start a new virtual machine with any Linux LiveCD. Will be easier with a graphical environment.
+First start a new virtual machine with the ISM Live CD now available. It is designed with all tools you need to start properly and save your time.
 
-_Normally, all distributions can do the job, but it's possible some of them will require bit more effort to setup properly the environment_
+LiveCD: https://ism-mirror.co.uk/livecd/livecd-ism-20250218.iso
 
 _**Minimal hardware requirements**_.:
 * 100GiB of storage
 * 16GiB of RAM
 
-**_The current user should have sudo access._**
-
 ### System setup
 
-Start to check first if the system have the minimal software requirements. Normally should not be a big deal, because most of that command are normally available by default in all linux distributions.
-
-**Needed commands/programs:**
-
-* Bash, Binutils, Bison, Yacc, Bzip2, Coreutils, Diff, Find, Gawk, Awk, Gcc, G++, Ldd, Cat, Grep, Gzip, M4, Make, Patch, Perl, Python3, Sed, Tar, Makeinfo, Xz, Crystal, Autoconf, Automake, Meson, Git, Pkg-Config, Tzdata, Libpcre2 Libevent, Libyaml, Libgmp, Libssl, Libxml2, Libz 
-
-
-At the end of your **~/.bash_profile**, add the following line:
+In the file **~/.bash_profile**, uncomment this line:
 ~~~bash
 exec env -i HOME=$HOME TERM=$TERM PS1='\u:\w\$ ' CRYSTAL_WORKERS=$(nproc) /bin/bash
 ~~~
 
-The same for the **~/.bashrc** file:
+The same for the file **~/.bashrc**, uncomment these lines:
 ~~~bash
 set +h
 umask 022
@@ -45,59 +36,10 @@ PATH=/mnt/ism/tools/bin:$PATH
 export LC_ALL PATH
 ~~~
 
-And to finish, as root, run this command:
-~~~bash
-[ ! -e /etc/bash.bashrc ] || mv -v /etc/bash.bashrc /etc/bash.bashrc.NOUSE
-~~~
-
 _**Then, everytime you log in a terminal to use ISM, make sure to load the new ~/.bash_profile:**_
 ~~~bash
 source ~/.bash_profile
 ~~~
-
-Generate the default directory where we will install the new system:
-~~~bash
-sudo mkdir -pv /mnt/ism
-~~~
-
-And make sure actually the path /mnt/ism is owned by you current user, not root:
-~~~bash
-sudo chown -R username:username /mnt/ism
-~~~
-
-### ISM setup
-
-First clone the ISM repository:
-
-~~~bash
-git clone https://github.com/fulgurance/ism
-~~~
-
-Move the ism directory to /usr/share with sudo:
-~~~bash
-sudo mv ism /usr/share/
-~~~
-
-And change the default owner for this directory:
-~~~bash
-sudo chown -R username:username /usr/share/ism
-~~~
-
-Go now to the ism source path:
-~~~bash
-cd /usr/share/ism
-~~~
-
-And build it:
-~~~bash
-crystal build --release Main.cr -o ism
-~~~
-
-Then, as root, copy it to /usr/bin and clean the current directory:
-~~~bash
-sudo cp ism /usr/bin/ism && rm ism
-~~~
-***
 
 **BEFORE THE NEXT STEP, FORMAT AND MOUNT THE PARTITION YOU NEED IN /mnt/ism**
 
@@ -107,24 +49,13 @@ sudo cp ism /usr/bin/ism && rm ism
 
 ### ISM configuration
 
-Before anything, we need to generate two required directories to make ISM work. That directories need to be owned by the current user.
-
-~~~bash
-sudo mkdir -pv /etc/ism
-sudo mkdir -pv /var/ism
-sudo chown -R username:username /etc/ism
-sudo chown -R username:username /var/ism
-~~~
-
-And then we need to temporary disable the **secure mode** to be able to create properly the cross toolchain, and restore properly the rights:
-
+We need to temporary disable the **secure mode** to be able to create properly the cross toolchain:
 
 ~~~bash
 sudo ism settings -dsm
-sudo chown -R username:username /etc/ism
 ~~~
 
-Now we will start to configure ISM to setup the root path, a proper make option to reduce the compilation time, open the ports we need to install the system base , synchronize them.
+Now we will start to configure ISM to setup the root path, a proper make option to reduce the compilation time, synchronize the ports.
 
 _**PLEASE NOTICE FROM NOW ALL COMMANDS WILL BE RUN AS NORMAL USER.**_
 
@@ -138,54 +69,7 @@ _(Optional)_: Set an appropriate job number, adapted to your virtual machine cap
 ism settings -ssmo -j8
 ~~~
 
-Now open the required ports we need:
-~~~bash
-ism port open https://github.com/Fulgurance/Firmwares-Main
-ism port open https://github.com/Fulgurance/Utilities-Main
-ism port open https://github.com/Fulgurance/DisplayManagers-Main
-ism port open https://github.com/Fulgurance/Shells-Main
-ism port open https://github.com/Fulgurance/InitSystems-Main
-ism port open https://github.com/Fulgurance/SecurityLibraries-Main
-ism port open https://github.com/Fulgurance/BaseLibraries-Main
-ism port open https://github.com/Fulgurance/KdeSoftwares-Main
-ism port open https://github.com/Fulgurance/WebBrowsers-Main
-ism port open https://github.com/Fulgurance/ProgrammingLanguages-Main
-ism port open https://github.com/Fulgurance/ProgrammingTools-Main
-ism port open https://github.com/Fulgurance/MultimediaSoftwares-Main
-ism port open https://github.com/Fulgurance/NetworkingLibraries-Main
-ism port open https://github.com/Fulgurance/GraphicsLibraries-Main
-ism port open https://github.com/Fulgurance/Bootloaders-Main
-ism port open https://github.com/Fulgurance/Fonts-Main
-ism port open https://github.com/Fulgurance/Kernels-Main
-ism port open https://github.com/Fulgurance/XorgBase-Main
-ism port open https://github.com/Fulgurance/FileSystems-Main
-ism port open https://github.com/Fulgurance/MultimediaLibraries-Main
-ism port open https://github.com/Fulgurance/SystemBase-Main
-ism port open https://github.com/Fulgurance/SecuritySoftwares-Main
-ism port open https://github.com/Fulgurance/NetworkingSoftwares-Main
-ism port open https://github.com/Fulgurance/Archivers-Main
-ism port open https://github.com/Fulgurance/Xml-Main
-ism port open https://github.com/Fulgurance/WindowManagers-Main
-ism port open https://github.com/Fulgurance/VideoDrivers-Main
-ism port open https://github.com/Fulgurance/TextEditors-Main
-ism port open https://github.com/Fulgurance/Terminals-Main
-ism port open https://github.com/Fulgurance/KdeBase-Main
-ism port open https://github.com/Fulgurance/InputDrivers-Main
-ism port open https://github.com/Fulgurance/InputDriverLibraries-Main
-ism port open https://github.com/Fulgurance/Sgml-Main
-ism port open https://github.com/Fulgurance/Shells-Extra
-ism port open https://github.com/Fulgurance/DatabaseLibraries-Main
-ism port open https://github.com/Fulgurance/OfficeSoftwares-Main
-ism port open https://github.com/Fulgurance/SystemGroups-Main
-ism port open https://github.com/Fulgurance/SystemUsers-Main
-ism port open https://github.com/Fulgurance/SystemLanguages-Main
-ism port open https://github.com/Fulgurance/SystemTimezones-Main
-ism port open https://github.com/Fulgurance/WebBrowsers-Main
-ism port open https://github.com/Fulgurance/VirtualizationSoftwares-Main
-ism port open https://github.com/Fulgurance/QtLibraries-Main
-~~~
-
-Now we can synchronize the remotely ports:
+The needed ports are open yet. Now we synchronize them to get the last updates:
 ~~~bash
 ism software synchronize
 ~~~
