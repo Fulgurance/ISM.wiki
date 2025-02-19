@@ -1,5 +1,9 @@
 # Welcome to the ISM Guide!
 
+***
+**This new wiki is actually experimental, and because it focus on master branch at the moment, you will probably encounter issues.**
+***
+
 ## 1 - Introduction
 This is the very last guide of ISM usage.
 
