@@ -75,7 +75,54 @@ _(Optional)_: Set an appropriate job number, adapted to your virtual machine cap
 ism settings -ssmo -j8
 ~~~
 
-The needed ports are open yet. Now we synchronize them to get the last updates:
+Open first the port in your new root path:
+~~~bash
+ism port open https://github.com/Fulgurance/Firmwares-Main
+ism port open https://github.com/Fulgurance/Utilities-Main
+ism port open https://github.com/Fulgurance/DisplayManagers-Main
+ism port open https://github.com/Fulgurance/Shells-Main
+ism port open https://github.com/Fulgurance/InitSystems-Main
+ism port open https://github.com/Fulgurance/SecurityLibraries-Main
+ism port open https://github.com/Fulgurance/BaseLibraries-Main
+ism port open https://github.com/Fulgurance/KdeSoftwares-Main
+ism port open https://github.com/Fulgurance/WebBrowsers-Main
+ism port open https://github.com/Fulgurance/ProgrammingLanguages-Main
+ism port open https://github.com/Fulgurance/ProgrammingTools-Main
+ism port open https://github.com/Fulgurance/MultimediaSoftwares-Main
+ism port open https://github.com/Fulgurance/NetworkingLibraries-Main
+ism port open https://github.com/Fulgurance/GraphicsLibraries-Main
+ism port open https://github.com/Fulgurance/Bootloaders-Main
+ism port open https://github.com/Fulgurance/Fonts-Main
+ism port open https://github.com/Fulgurance/Kernels-Main
+ism port open https://github.com/Fulgurance/XorgBase-Main
+ism port open https://github.com/Fulgurance/FileSystems-Main
+ism port open https://github.com/Fulgurance/MultimediaLibraries-Main
+ism port open https://github.com/Fulgurance/SystemBase-Main
+ism port open https://github.com/Fulgurance/SecuritySoftwares-Main
+ism port open https://github.com/Fulgurance/NetworkingSoftwares-Main
+ism port open https://github.com/Fulgurance/Archivers-Main
+ism port open https://github.com/Fulgurance/Xml-Main
+ism port open https://github.com/Fulgurance/WindowManagers-Main
+ism port open https://github.com/Fulgurance/VideoDrivers-Main
+ism port open https://github.com/Fulgurance/TextEditors-Main
+ism port open https://github.com/Fulgurance/Terminals-Main
+ism port open https://github.com/Fulgurance/KdeBase-Main
+ism port open https://github.com/Fulgurance/InputDrivers-Main
+ism port open https://github.com/Fulgurance/InputDriverLibraries-Main
+ism port open https://github.com/Fulgurance/Sgml-Main
+ism port open https://github.com/Fulgurance/Shells-Extra
+ism port open https://github.com/Fulgurance/DatabaseLibraries-Main
+ism port open https://github.com/Fulgurance/OfficeSoftwares-Main
+ism port open https://github.com/Fulgurance/SystemGroups-Main
+ism port open https://github.com/Fulgurance/SystemUsers-Main
+ism port open https://github.com/Fulgurance/SystemLanguages-Main
+ism port open https://github.com/Fulgurance/SystemTimezones-Main
+ism port open https://github.com/Fulgurance/WebBrowsers-Main
+ism port open https://github.com/Fulgurance/VirtualizationSoftwares-Main
+ism port open https://github.com/Fulgurance/QtLibraries-Main
+~~~
+
+Now we synchronize them to get the last updates:
 ~~~bash
 ism software synchronize
 ~~~
