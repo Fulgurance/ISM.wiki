@@ -75,7 +75,7 @@ _(Optional)_: Set an appropriate job number, adapted to your virtual machine cap
 ism settings -ssmo -j8
 ~~~
 
-Open first the port in your new root path:
+Open first the ports in your new system:
 ~~~bash
 ism port open https://github.com/Fulgurance/Firmwares-Main
 ism port open https://github.com/Fulgurance/Utilities-Main
