@@ -137,6 +137,8 @@ ism software install @systembase-main:systembase
 
 ISM will calculate all the dependencies we need , and just enter **y** for yes and then press enter to start the installation of the main base.
 
+## 4 - Install the desired configuration
+
 Then we can start to install a full plasma desktop environment.
 
 The main configuration is managed by a virtual software called **SystemConfiguration**.
@@ -184,7 +186,7 @@ sudo ism software install @systembase-main:systemconfiguration
 
 Now actually, you finished to install all needed softwares for the very first base of your new linux system. 
 
-## 4 - Preparation for chroot
+## 5 - Preparation for chroot
 We are ready now to perform a chroot under the generated system to prepare the last details to be able to boot our new system properly.
 
 First, we will install in our new system **ism**. For that, first install the required dependencies:
@@ -215,7 +217,7 @@ crystal build --release Main.cr -o ism && cp ism /usr/bin/ism && rm ism && cd
 
 The system is ready to setup the last things we need !
 
-## 5 - Last setup before reboot
+## 6 - Last setup before reboot
 
 First under the chroot, we will install few softwares we will need.
 
