@@ -20,29 +20,6 @@ _**Minimal hardware requirements**_.:
 * 100GiB of storage
 * 16GiB of RAM
 
-### System setup
-
-In the file **~/.bash_profile**, uncomment this line:
-~~~bash
-exec env -i HOME=$HOME TERM=$TERM PS1='\u:\w\$ ' CRYSTAL_WORKERS=$(nproc) /bin/bash
-~~~
-
-The same for the file **~/.bashrc**, uncomment these lines:
-~~~bash
-set +h
-umask 022
-LC_ALL=POSIX
-PATH=/usr/bin
-if [ ! -L /bin ]; then PATH=/bin:$PATH; fi
-PATH=/mnt/ism/tools/bin:$PATH
-export LC_ALL PATH
-~~~
-
-_**Then, everytime you log in a terminal to use ISM, make sure the file ~/.bash_profile is loaded:**_
-~~~bash
-source ~/.bash_profile
-~~~
-
 ***
 
 **BEFORE THE NEXT STEP, FORMAT AND MOUNT THE PARTITION YOU NEED IN /mnt/ism**
