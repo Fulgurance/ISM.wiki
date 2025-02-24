@@ -55,15 +55,7 @@ source ~/.bash_profile
 
 ### ISM configuration
 
-We need to temporary disable the **secure mode** to be able to create properly the cross toolchain:
-
-~~~bash
-sudo ism settings -dsm
-~~~
-
-Now we will start to configure ISM to setup the root path, a proper make option to reduce the compilation time, synchronize the ports.
-
-_**PLEASE NOTICE FROM NOW ALL COMMANDS WILL BE RUN AS NORMAL USER.**_
+We will start to configure ISM to setup the root path, a proper make option to reduce the compilation time, synchronize the ports.
 
 So first , set the root path where we will install the new system:
 ~~~bash
@@ -131,7 +123,7 @@ ISM is now ready to use !
 
 ## 3 - Install the system base
 
-In this section, we will start now to install the cross toolchain and some temporary tools needed for the next steps. Make sure to copy past properly the commands, because at the beginning, all commands will be execute with _**normal user**_, but after, it will be required to run it with _****sudo****_.
+In this section, we will start now to install the cross toolchain and some temporary tools needed for the next steps.
 
 ### Install the cross toolchain and temporary tools
 
@@ -141,14 +133,14 @@ Just before we install the minimal tools for a chroot, we need first to set the 
 ism software @systembase-main:kernel -sd @kernels-main:selinux-kernel-sources
 ~~~
 
-Now, as a normal user, start to install the minimal stuff for a chroot under the new system:
+Now, start to install the minimal stuff for a chroot under the new system:
 ~~~bash
 ism software install @systembase-main:chrootbase
 ~~~
 
 ISM will calculate all the dependencies we need , and just enter **y** for yes and then press enter to start the installation of the main base.
 
-Then, install with sudo systembase with the pass2 option, and then disable the option:
+Then, install pass2 option of systembase, and then disable the option:
 
 ~~~bash
 ism software @systembase-main:systembase -eo pass2
