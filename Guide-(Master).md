@@ -9,8 +9,6 @@ This is the very last guide of ISM usage.
 
 This documentation focus on the master branch version and help actually the tester to setup a good environment to test the last software features.
 
-***
-
 ## 2 - Setup
 All tests are performed under a virtual machine with _VirtualBox_.
 
