@@ -126,8 +126,6 @@ ISM is now ready to use !
 
 In this section, we will start now to install the cross toolchain and some temporary tools needed for the next steps.
 
-### Install the cross toolchain and temporary tools
-
 Just before we install the minimal tools for a chroot, we need first to set the desire kernel, or ism will complain about an unselected unique dependency. Notice that will don't block you later to install an additional kernel source. That just set the main kernel for the system. You can substitute than command by the wanted kernel:
 
 ~~~bash
