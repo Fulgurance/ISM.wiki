@@ -62,9 +62,10 @@ So first , set the root path where we will install the new system:
 ism settings -srp /mnt/ism
 ~~~
 
-_(Optional)_: Set an appropriate job number, adapted to your virtual machine capacity (replace by the correct number):
+_(Optional)_: Set an appropriate job number, adapted to your virtual machine capacity (replace by the correct number), for the host and the new system:
 ~~~bash
 ism settings -ssmo -j8
+ism settings -scmo -j8
 ~~~
 
 Open first the ports in your new system:
@@ -135,59 +136,10 @@ ism software @systembase-main:kernel -sd @kernels-main:selinux-kernel-sources
 
 Now, start to install the minimal stuff for a chroot under the new system:
 ~~~bash
-ism software install @systembase-main:chrootbase
+ism software install @systembase-main:systembase
 ~~~
 
 ISM will calculate all the dependencies we need , and just enter **y** for yes and then press enter to start the installation of the main base.
-
-Then, install pass2 option of systembase, and then disable the option:
-
-~~~bash
-ism software @systembase-main:systembase -eo pass2
-sudo ism software install @systembase-main:systembase
-sudo ism software @systembase-main:systembase -do pass2
-~~~
-
-### Prepare the new system for the next installation step
-
-Before we will install the last needed temporary tools, we need first to mount some required file systems.
-As **root**, run:
-~~~bash
-mknod -m 600 /mnt/ism/dev/console c 5 1
-mknod -m 666 /mnt/ism/dev/null c 1 3
-mount -v --bind /dev /mnt/ism/dev
-mount -v --bind /dev/pts /mnt/ism/dev/pts
-mount -vt proc proc /mnt/ism/proc
-mount -vt sysfs sysfs /mnt/ism/sys
-exit
-~~~
-
-### Install the last part of the base system
-
-Now we can start to install the last required softwares for the system base.
-
-First we can enable the installation by chroot, because the generated system now have the minimal requirements for that.
-~~~bash
-sudo ism settings -eibc
-~~~
-
-_(Optional)_: Again as before, you can set an appropriate job number for the generated system adapted to your virtual machine capacity (replace by the correct number):
-~~~bash
-sudo ism settings -scmo -j8
-~~~
-
-Just before to start the most exciting part, don't forget to copy the network information for the new system:
-
-~~~bash
-sudo cp /etc/resolv.conf /mnt/ism/etc/resolv.conf
-~~~
-
-We are ready now to switch to the secure mode and install the main base of the system:
-
-~~~bash
-sudo ism settings -esm
-sudo ism software install @systembase-main:systembase
-~~~
 
 Then we can start to install a full plasma desktop environment.
 
