@@ -126,39 +126,39 @@ By this options, you can select the **bootloader, kernel, init system, the used 
 First for each components, we will select the options we need/want.
 
 ~~~bash
-sudo ism software @systembase-main:bootloader -eo grub
-sudo ism software @bootloaders-main:grub -eo efibootmgr
-sudo ism software @systembase-main:init -eo openrc
-sudo ism software @systembase-main:filesystem -eo dosfstools
-sudo ism software @systembase-main:filesystem -eo btrfs-progs
-sudo ism software @systembase-main:language -eo english
-sudo ism software @systembase-main:timezone -eo europe
-sudo ism software @systemtimezones-main:europe -eo london
-sudo ism software @systembase-main:shell -eo bash
-sudo ism software @systembase-main:cron -eo cronie
-sudo ism software @systembase-main:logger -eo sysklogd
-sudo ism software @systembase-main:windowmanager -eo kwin
-sudo ism software @systembase-main:desktopenvironment -eo plasma-desktop
-sudo ism software @systembase-main:displaymanager -eo sddm
-sudo ism software @systembase-main:graphicalserver -eo xwayland
-sudo ism software @systembase-main:graphicalserver -eo wayland
-sudo ism software @systembase-main:graphicalserver -eo xorg-server
-sudo ism software @multimedialibraries-main:alsa-lib -eo elogind
-sudo ism software @xorgbase-main:libxkbcommon -eo wayland
-sudo ism software @networkingsoftwares-main:modemmanager -eo elogind
-sudo ism software @securitysoftwares-main:polkit -eo elogind
-sudo ism software @utilities-main:udisks -eo btrfs-progs
-sudo ism software @utilities-main:udisks -eo dbus
-sudo ism software @utilities-main:udisks -eo dosfstools
-sudo ism software @utilities-main:udisks -eo elogind
-sudo ism software @graphicslibraries-main:gtk -eo wayland
-sudo ism software @graphicslibraries-main:gtk -eo wayland-protocols
+ism software @systembase-main:bootloader -eo grub
+ism software @bootloaders-main:grub -eo efibootmgr
+ism software @systembase-main:init -eo openrc
+ism software @systembase-main:filesystem -eo dosfstools
+ism software @systembase-main:filesystem -eo btrfs-progs
+ism software @systembase-main:language -eo english
+ism software @systembase-main:timezone -eo europe
+ism software @systemtimezones-main:europe -eo london
+ism software @systembase-main:shell -eo bash
+ism software @systembase-main:cron -eo cronie
+ism software @systembase-main:logger -eo sysklogd
+ism software @systembase-main:windowmanager -eo kwin
+ism software @systembase-main:desktopenvironment -eo plasma-desktop
+ism software @systembase-main:displaymanager -eo sddm
+ism software @systembase-main:graphicalserver -eo xwayland
+ism software @systembase-main:graphicalserver -eo wayland
+ism software @systembase-main:graphicalserver -eo xorg-server
+ism software @multimedialibraries-main:alsa-lib -eo elogind
+ism software @xorgbase-main:libxkbcommon -eo wayland
+ism software @networkingsoftwares-main:modemmanager -eo elogind
+ism software @securitysoftwares-main:polkit -eo elogind
+ism software @utilities-main:udisks -eo btrfs-progs
+ism software @utilities-main:udisks -eo dbus
+ism software @utilities-main:udisks -eo dosfstools
+ism software @utilities-main:udisks -eo elogind
+ism software @graphicslibraries-main:gtk -eo wayland
+ism software @graphicslibraries-main:gtk -eo wayland-protocols
 ~~~
 
 Now we can install the configuration we setup:
 
 ~~~bash
-sudo ism software install @systembase-main:systemconfiguration
+ism software install @systembase-main:systemconfiguration
 ~~~
 
 Now actually, you finished to install all needed softwares for the very first base of your new linux system. 
@@ -168,7 +168,7 @@ We are ready now to perform a chroot under the generated system to prepare the l
 
 First, we will install in our new system **ism**. For that, first install the required dependencies:
 ~~~bash
-sudo ism software install @programminglanguages-main:crystal @programmingtools-main:git
+ism software install @programminglanguages-main:crystal @programmingtools-main:git
 ~~~
 
 Mount the uefi partition:
