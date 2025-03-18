@@ -16,7 +16,7 @@ First start a new virtual machine with the ISM Live CD now available. It is desi
 
 **ISO:** **NEW ONE COMING SOON**
 
-_**Minimal hardware requirements (for the VM)**_.:
+_**Minimal hardware requirements (for the virtual machine)**_.:
 * 100GiB of storage
 * 16GiB of RAM
 
@@ -189,7 +189,7 @@ Now clone the ism repository and then install it:
 git clone https://github.com/fulgurance/ism
 mv ism /usr/share/ism
 cd /usr/share/ism
-crystal build --release Main.cr -o ism && cp ism /usr/bin/ism && rm ism && cd
+crystal build --release Main.cr -o ism && cp ism /usr/bin/ism && rm ism && chmod u+s /usr/bin/ism && cd
 ~~~
 
 The system is ready to setup the last things we need !
