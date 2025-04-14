@@ -66,6 +66,7 @@ ism port open https://github.com/Fulgurance/XorgBase-Main
 ism port open https://github.com/Fulgurance/FileSystems-Main
 ism port open https://github.com/Fulgurance/MultimediaLibraries-Main
 ism port open https://github.com/Fulgurance/SystemBase-Main
+ism port open https://github.com/Fulgurance/Components-Main
 ism port open https://github.com/Fulgurance/SecuritySoftwares-Main
 ism port open https://github.com/Fulgurance/NetworkingSoftwares-Main
 ism port open https://github.com/Fulgurance/Archivers-Main
