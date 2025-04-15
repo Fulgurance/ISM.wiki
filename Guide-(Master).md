@@ -85,7 +85,7 @@ ism port open https://github.com/Fulgurance/DatabaseLibraries-Main
 ism port open https://github.com/Fulgurance/OfficeSoftwares-Main
 ism port open https://github.com/Fulgurance/SystemGroups-Main
 ism port open https://github.com/Fulgurance/SystemUsers-Main
-ism port open https://github.com/Fulgurance/SystemLanguages-Main
+ism port open https://github.com/Fulgurance/ComponentLanguages-Main
 ism port open https://github.com/Fulgurance/SystemTimezones-Main
 ism port open https://github.com/Fulgurance/WebBrowsers-Main
 ism port open https://github.com/Fulgurance/VirtualizationSoftwares-Main
