@@ -128,33 +128,33 @@ By this options, you can select the **bootloader, kernel, init system, the used 
 First for each components, we will select the options we need/want.
 
 ~~~bash
-ism software @systembase-main:bootloader -eo grub
-ism software @bootloaders-main:grub -eo efibootmgr
-ism software @systembase-main:init -eo openrc
-ism software @systembase-main:filesystem -eo dosfstools
-ism software @systembase-main:filesystem -eo btrfs-progs
-ism software @systembase-main:language -eo english
-ism software @systembase-main:timezone -eo europe
-ism software @systemtimezones-main:europe -eo london
-ism software @systembase-main:shell -eo bash
-ism software @systembase-main:cron -eo cronie
-ism software @systembase-main:logger -eo sysklogd
-ism software @systembase-main:windowmanager -eo kwin
-ism software @systembase-main:desktopenvironment -eo plasma-desktop
-ism software @systembase-main:displaymanager -eo sddm
-ism software @systembase-main:graphicalserver -eo xwayland
-ism software @systembase-main:graphicalserver -eo wayland
-ism software @systembase-main:graphicalserver -eo xorg-server
-ism software @multimedialibraries-main:alsa-lib -eo elogind
-ism software @xorgbase-main:libxkbcommon -eo wayland
-ism software @networkingsoftwares-main:modemmanager -eo elogind
-ism software @securitysoftwares-main:polkit -eo elogind
-ism software @utilities-main:udisks -eo btrfs-progs
-ism software @utilities-main:udisks -eo dbus
-ism software @utilities-main:udisks -eo dosfstools
-ism software @utilities-main:udisks -eo elogind
-ism software @graphicslibraries-main:gtk -eo wayland
-ism software @graphicslibraries-main:gtk -eo wayland-protocols
+ism software bootloader -eo grub
+ism software grub -eo efibootmgr
+ism software init -eo openrc
+ism software filesystem -eo dosfstools
+ism software filesystem -eo btrfs-progs
+ism software language -eo english
+ism software timezone -eo europe
+ism software europe -eo london
+ism software shell -eo bash
+ism software cron -eo cronie
+ism software logger -eo sysklogd
+ism software windowmanager -eo kwin
+ism software desktopenvironment -eo plasma-desktop
+ism software displaymanager -eo sddm
+ism software graphicalserver -eo xwayland
+ism software graphicalserver -eo wayland
+ism software graphicalserver -eo xorg-server
+ism software alsa-lib -eo elogind
+ism software libxkbcommon -eo wayland
+ism software modemmanager -eo elogind
+ism software polkit -eo elogind
+ism software udisks -eo btrfs-progs
+ism software udisks -eo dbus
+ism software udisks -eo dosfstools
+ism software udisks -eo elogind
+ism software gtk -eo wayland
+ism software gtk -eo wayland-protocols
 ~~~
 
 Now we can install the configuration we setup:
