@@ -106,12 +106,12 @@ In this section, we will start now to install the cross toolchain and some tempo
 Just before we install the minimal tools for a chroot, we need first to set the desire kernel, or ism will complain about an unselected unique dependency. Notice that will don't block you later to install an additional kernel source. That just set the main kernel for the system. You can substitute than command by the wanted kernel:
 
 ~~~bash
-ism software @components-main:kernel -sd @kernels-main:selinux-kernel-sources
+ism software kernel -sd selinux-kernel-sources
 ~~~
 
 Now, start to install the minimal stuff for a chroot under the new system:
 ~~~bash
-ism software install @systembase-main:systembase
+ism software install systembase
 ~~~
 
 ISM will calculate all the dependencies we need , and just enter **y** for yes and then press enter to start the installation of the main base.
@@ -160,7 +160,7 @@ ism software gtk -eo wayland-protocols
 Now we can install the configuration we setup:
 
 ~~~bash
-ism software install @systembase-main:systemconfiguration
+ism software install systemconfiguration
 ~~~
 
 Now actually, you finished to install all needed softwares for the very first base of your new linux system. 
@@ -170,7 +170,7 @@ We are ready now to perform a chroot under the generated system to prepare the l
 
 First, we will install in our new system **ism**. For that, first install the required dependencies:
 ~~~bash
-ism software install @programminglanguages-main:crystal @programmingtools-main:git
+ism software install crystal git
 ~~~
 
 Mount the uefi partition:
@@ -201,17 +201,17 @@ The system is ready to setup the last things we need !
 First under the chroot, we will install few softwares we will need.
 
 ~~~bash
-ism software install @texteditors-main:nano \
-                     @networkingsoftwares-main:iproute2 \
-                     @utilities-main:chrony \
-                     @fonts-main:dejavu-fonts-ttf \
-                     @multimediasoftwares-main:alsa-utils \
-                     @securitysoftwares-main:sudo \
-                     @kdesoftwares-main:konsole \
-                     @utilities-main:upower \
-                     @utilities-main:tlp \
-                     @utilities-main:acpid \
-                     @utilities-main:power-profiles-daemon
+ism software install nano \
+                     iproute2 \
+                     chrony \
+                     dejavu-fonts-ttf \
+                     alsa-utils \
+                     sudo \
+                     konsole \
+                     upower \
+                     tlp \
+                     acpid \
+                     power-profiles-daemon
 ~~~
 
 **Then configure the file /etc/fstab (this step depend how your partition the new system)**.
