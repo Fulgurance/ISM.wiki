@@ -94,7 +94,7 @@ ism port open https://github.com/Fulgurance/QtLibraries-Main
 
 Now we synchronize them to get the last updates:
 ~~~bash
-ism software synchronize
+ism port synchronize
 ~~~
 
 ISM is now ready to use !
