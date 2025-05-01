@@ -62,9 +62,9 @@ The ISM tasks too are set as immutable once they are generated, it mean that if 
 ## 6 - System components
 
 ISM actually have mainly 3 different kind of package:
-_1. Software: downloaded from a repository, that install files, dirs and services_
-_2. Semi-Virtual software: these ones do not have any package to download, but still will generate or create file or directory locally (no download process)_
-_3. Virtual software: completely virtual, it just generally represent an installation step_
+1. _Software: downloaded from a repository, that install files, dirs and services_
+2. _Semi-Virtual software: these ones do not have any package to download, but still will generate or create file or directory locally (no download process)_
+3. _Virtual software: completely virtual, it just generally represent an installation step
 
 Now there is a special one: component software. Component software represent every important part of your system, and they are a software selector to basically generate your desired configuration.
 
