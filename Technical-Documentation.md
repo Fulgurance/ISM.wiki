@@ -1,4 +1,4 @@
-# Welcome the the ISM documentation
+# Welcome to the ISM documentation
 
 ***
 *The documentation focus on master branch and will try to explain all last introduced features and technical aspects of the project*
