@@ -33,6 +33,8 @@ ISM know too how to calculate dependencies related to the enabled or disabled op
 This is a very new concept in the linux world, because as it mean, a package manager manage .... package. Not the kernel dependencies.
 If you ever have compiled the linux kernel by yourself, you may know that you can heavily light the kernel by just keeping the functionalities you need.
 
-ISM is bringing a new concept, ISM will be able to calculate the KERNEL dependencies. Basically, every package can have kernel dependencies, due to some functionalities. For example, some virtualization softwares may require the use of the KVM features in the kernel.
+This is where ISM bring something new, and you will start to understand why ISM is not called a package manager, but a SYSTEM MANAGER, because the project go deeper.
+
+**_ISM is bringing a new concept:_** it is  able to calculate the **KERNEL** dependencies. Basically, every package can have kernel dependencies, due to some functionalities. For example, some virtualization softwares may require the use of the KVM features in the kernel.
 
 Basically, ISM embed a Linux kconfig parsor, that generate a full database of the kernel feature, and record all the details about them (description, dependencies ...etc). It's actually still in development.
