@@ -37,4 +37,6 @@ This is where ISM bring something new, and you will start to understand why ISM 
 
 **_ISM is bringing a new concept:_** it is  able to calculate the **KERNEL** dependencies. Basically, every package can have kernel dependencies, due to some functionalities. For example, some virtualization softwares may require the use of the KVM features in the kernel.
 
-Basically, ISM embed a Linux kconfig parsor, that generate a full database of the kernel feature, and record all the details about them (description, dependencies ...etc). It's actually still in development.
+Basically, ISM embed a Linux kconfig parsor, that generate a full database of the kernel feature, and record all the details about them (description, dependencies ...etc).
+
+_It's actually still in development._
