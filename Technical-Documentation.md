@@ -40,3 +40,14 @@ This is where ISM bring something new, and you will start to understand why ISM 
 Basically, ISM embed a Linux kconfig parsor, that generate a full database of the kernel feature, and record all the details about them (description, dependencies ...etc).
 
 _It's actually still in development._
+
+### 4 - Optimization
+Another point of interest in the project is, because we compile everything from scratch, we can optimize the final binaries for the targeted machine.
+
+If you have low level knowledges of how work a computer, you may know that a processor have a set of instructions. But from one to another, the instruction set is not the same, and some improvement / features may not be available from one to another.
+
+All operating systems that provide pre compiled binaries are compiled with generic instructions set to ensure that it work on all machine with the same CPU architecture. But the problem is, because of this, most of the pre compiled program don't take profit of the last CPU optimizations.
+
+In a very simple manner, you can configure ISM to use all usable instruction set by your CPU too. You can also pass specific flags to the compiler to improve the performance or the security.
+
+### 5 - Security
