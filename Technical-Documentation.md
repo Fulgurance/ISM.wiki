@@ -51,3 +51,11 @@ All operating systems that provide pre compiled binaries are compiled with gener
 In a very simple manner, you can configure ISM to use all usable instruction set by your CPU too. You can also pass specific flags to the compiler to improve the performance or the security.
 
 ## 5 - Security
+ISM introduce at different level **_security measures_**.
+
+First ISM introduce the concept of **security maps**. Every package come with a security descriptor that summarize all default rights and permissions for each installed files.
+
+Second, ISM use the **immutable extended attribute**. Via this functionnality, basically, except during an update, ISM will set as immutable the critical dirs, like **/bin, /lib, /sbin, /libexec** that contain vital binaries. These paths are very good candidates for this extended attribute because they are not modified regulary.
+
+The ISM tasks too are set as immutable once they are generated, it mean that if a user try to alterate the task file, it will fail.
+
