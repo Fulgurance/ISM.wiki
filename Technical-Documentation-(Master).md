@@ -60,3 +60,14 @@ Second, ISM use the **immutable extended attribute**. Via this functionnality, b
 The ISM tasks too are set as immutable once they are generated, it mean that if a user try to alterate the task file, it will fail.
 
 ## 6 - System components
+
+ISM actually have mainly 3 different kind of package:
+1. Software: downloaded from a repository, that install files, dirs and services
+2. Semi-Virtual software: these ones do not have any package to download, but still will generate or create file or directory locally (no download process)
+3. Virtual software: completely virtual, it just generally represent an installation step
+
+Now there is a special one: component software. Component software represent every important part of your system, and they are a software selector to basically generate your desired configuration.
+
+For example, there is a component software called: shell. Then, with the component shell, you can choose for example bash or another available shells.
+
+Like this you can generate really accurately exactly what you need.
