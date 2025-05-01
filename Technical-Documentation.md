@@ -59,3 +59,4 @@ Second, ISM use the **immutable extended attribute**. Via this functionnality, b
 
 The ISM tasks too are set as immutable once they are generated, it mean that if a user try to alterate the task file, it will fail.
 
+## 6 - System components
