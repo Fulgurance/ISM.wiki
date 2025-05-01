@@ -4,14 +4,14 @@
 **The documentation focus on master branch and will try to explain all last introduced features and technical aspects of the project*
 ***
 
-## Introduction
+# Introduction
 The main goal of ISM is to bring the most tricky phases of building a Linux system (configure and build all packages from scratch, build the cross toolchain) in a **simple manner** and **allow the user to configure in a very logic and simple way the system**. The project aim to keep everything the most simple as possible, **without compromising with all possible configurations**.
 
 _**This is where ISM try to shine !**_
 
 The project want too to improve how we ensure system security and bring too new idea and technologies. It will be the bare metal soon of a new Linux distribution.
 
-### 1 - Cross toolchain
+## 1 - Cross toolchain
 If you ever tried a bit to build a linux system completely from scratch (LFS book is a good example), you may know that to build your system, you need first to build the cross toolchain. These tools are the very minimum needed to get a very minimal system, with the tools you need to build other packages.
 
 During the cross toolchain, some software (example: gcc), need to be build 2 or 3 times to be fully installed. And this is where start the project, because actually there no package manager able to handle this (in a simple manner).
@@ -22,14 +22,14 @@ ISM know how to calculate the dependencies if some software have passes.
 
 Basically, during the pass building process, the dependencies are not always the same (because during the cross toolchain construction, everything need to be build in a particular order), ISM know too how to get the right dependencies at each different stage of construction of a software.
 
-### 2 - Package options
+## 2 - Package options
 Now, if you already compiled a software or you are a programmer, you may know that when you build a software, **BEFORE** compilation, you can enable or disable some option to make the final binary **LIGHTER**.
 
 **The main interest of this is simple:** _light binary, less vulnerable layers, because we remove the functionalities we do not need, and the system will be faster too, because when the program will be loaded in memory, it will need less space._
 
 ISM know too how to calculate dependencies related to the enabled or disabled options.
 
-### 3 - Kernel dependencies
+## 3 - Kernel dependencies
 This is a very new concept in the linux world, because as it mean, a package manager manage .... package. Not the kernel dependencies.
 If you ever have compiled the linux kernel by yourself, you may know that you can heavily light the kernel by just keeping the functionalities you need.
 
@@ -41,7 +41,7 @@ Basically, ISM embed a Linux kconfig parsor, that generate a full database of th
 
 _It's actually still in development._
 
-### 4 - Optimization
+## 4 - Optimization
 Another point of interest in the project is, because we compile everything from scratch, we can optimize the final binaries for the targeted machine.
 
 If you have low level knowledges of how work a computer, you may know that a processor have a set of instructions. But from one to another, the instruction set is not the same, and some improvement / features may not be available from one to another.
@@ -50,4 +50,4 @@ All operating systems that provide pre compiled binaries are compiled with gener
 
 In a very simple manner, you can configure ISM to use all usable instruction set by your CPU too. You can also pass specific flags to the compiler to improve the performance or the security.
 
-### 5 - Security
+## 5 - Security
