@@ -6,4 +6,4 @@ This is the main page of the ISM wiki.
 
 * [Technical documentation - (Master branch)](https://github.com/Fulgurance/ISM/wiki/Technical-Documentation-(Master))
 
-* 
+* [Project Mind Map - (Master branch)](https://github.com/Fulgurance/ISM/wiki/Project-Mind-Map)
