@@ -57,9 +57,9 @@ First ISM introduce the concept of **security maps**. Every package come with a 
 
 Second, ISM use the **immutable extended attribute**. Via this functionnality, basically, except during an update, ISM will set as immutable the critical dirs, like **/bin, /lib, /sbin, /libexec** that contain vital binaries. These paths are very good candidates for this extended attribute because they are not modified regulary.
 
-The ISM tasks too are set as immutable once they are generated, it mean that if a user try to alterate the task file, it will fail.
+The ISM tasks too are set as **immutable** once they are generated, it mean that if a user try to alterate the task file, it will fail.
 
-ISM work with the uid and gid bit, to minimalize most as possible the surface code run as root. By default ISM can't be run as root. The user have to be in the ISM group. ISM will elevate the rights only when it's really needed.
+ISM work with the **uid and gid bit**, to minimalize most as possible the surface code run as root. By default ISM can't be run as root. The user have to be in the ISM group. ISM will elevate the rights only when it's really needed.
 
 ## 6 - System components
 
