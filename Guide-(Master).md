@@ -170,7 +170,7 @@ We are ready now to perform a chroot under the generated system to prepare the l
 
 First, we will install in our new system **ism**. For that, first install the required dependencies:
 ~~~bash
-ism software install crystal git
+ism software install e2fsprogs crystal git
 ~~~
 
 Mount the uefi partition:
@@ -189,9 +189,9 @@ Now clone the ism repository and then install it:
 
 ~~~bash
 git clone https://github.com/fulgurance/ism
-mv ism /usr/share/ism
-cd /usr/share/ism
-crystal build --release Main.cr -o ism && cp ism /usr/bin/ism && rm ism && chmod u+s /usr/bin/ism && cd
+mv ism /usr/lib/ism
+cd /usr/lib/ism
+crystal build --release Main.cr -o ism && cp ism /usr/bin/ism && rm ism && chmod ugo+s /usr/bin/ism && cd
 ~~~
 
 The system is ready to setup the last things we need !
