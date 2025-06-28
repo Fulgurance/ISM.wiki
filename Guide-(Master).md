@@ -101,10 +101,12 @@ ISM is now ready to use !
 
 In this section, we will start now to install the cross toolchain and some temporary tools needed for the next steps.
 
-Just before we install the minimal tools for a chroot, we need first to set the desire kernel, or ism will complain about an unselected unique dependency. Notice that will don't block you later to install an additional kernel source. That just set the main kernel for the system. You can substitute than command by the wanted kernel:
+Just before we install the minimal tools for a chroot, we need first to set the desire kernel, the default C library and the targeted architecture, or ism will complain about an unselected unique dependencies:
 
 ~~~bash
-ism software kernel -sd selinux-kernel-sources
+ism software kernel-sources -sd linux-kernel-sources
+ism software library -sd glibc
+ism software architecture -sd x86
 ~~~
 
 Now, start to install the minimal stuff for a chroot under the new system:
