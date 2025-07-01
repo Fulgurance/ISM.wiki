@@ -12,7 +12,9 @@ This documentation focus on the master branch version and help actually the test
 ## 2 - Setup
 All tests are performed under a virtual machine with _VirtualBox_.
 
-First start a new virtual machine from a livecd. Mainly, all test were performed via the kubuntu livecd, but you can choose normally any linux livecd.
+First start a new virtual machine from the provided livecd:
+
+_**LiveCD for ISM:**_
 
 _**Minimal hardware requirements (for the virtual machine)**_.:
 * 100GiB of storage
