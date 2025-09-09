@@ -38,6 +38,8 @@ git clone https://github.com/fulgurance/ism
 cd ism
 crystal build --release Main.cr -o ism
 sudo mv ism /usr/bin/ism
+cd ..
+sudo mv ism /usr/lib/ism
 sudo chown root:root /usr/bin/ism
 sudo chmod ugo+s /usr/bin/ism
 ```
