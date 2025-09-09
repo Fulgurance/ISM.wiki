@@ -26,6 +26,22 @@ _**Minimal hardware requirements (for the virtual machine)**_.:
 
 ***
 
+Then install all required tools to build the crosstool chain on the host system (Kubuntu).
+Just run:
+```bash
+sudo apt install gawk gcc g++ crystal texinfo autoconf automake bison meson patch git
+```
+
+Now clone the ISM git repository, and install ISM:
+```bash
+git clone https://github.com/fulgurance/ism
+cd ism
+crystal build --release Main.cr -o ism
+sudo mv ism /usr/bin/ism
+sudo chown root:root /usr/bin/ism
+sudo chmod ugo+s /usr/bin/ism
+```
+
 ### ISM configuration
 
 We will start to configure ISM to setup the root path, a proper make option to reduce the compilation time, synchronize the ports.
