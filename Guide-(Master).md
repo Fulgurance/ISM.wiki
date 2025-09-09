@@ -10,11 +10,9 @@ This is the very last guide of ISM usage.
 This documentation focus on the master branch version and help actually the tester to setup a good environment to test the last software features.
 
 ## 2 - Setup
-All tests are performed under a virtual machine with _VirtualBox_.
+All tests are performed under a virtual machine with _VirtualBox_ and by using the _Kubuntu LiveCD_.
 
-First start a new virtual machine from the provided livecd:
-
-* [LiveCD x86_64 20250708](https://ism-mirror.co.uk/livecd/ism-livecd-20250708.iso)
+First start a new virtual machine from the _Kubuntu LiveCD_:
 
 _**Minimal hardware requirements (for the virtual machine)**_.:
 * 100GiB of storage
