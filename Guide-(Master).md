@@ -32,6 +32,12 @@ Just run:
 sudo apt install gawk gcc g++ crystal texinfo autoconf automake bison meson patch git
 ```
 
+Create the required group and user for ISM:
+```bash
+sudo groupadd -g 250 -r ism
+sudo useradd -g 250 -u 250 -m -d /var/lib/ism -s /bin/bash -r ism
+```
+
 Now clone the ISM git repository, and install ISM:
 ```bash
 git clone https://github.com/fulgurance/ism
