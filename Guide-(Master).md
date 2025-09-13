@@ -235,7 +235,9 @@ ism software install nano \
                      upower \
                      tlp \
                      acpid \
-                     power-profiles-daemon
+                     power-profiles-daemon \
+                     kbd \
+                     procps-ng
 ~~~
 
 **Then configure the file /etc/fstab (this step depend how your partition the new system)**.
