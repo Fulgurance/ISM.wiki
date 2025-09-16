@@ -129,7 +129,7 @@ Just before we install the minimal tools for a chroot, we need first to set the 
 
 ~~~bash
 ism software kernel-sources -sd linux-kernel-sources
-ism software library -sd glibc
+ism software c-library -sd glibc
 ism software architecture -sd x86
 ~~~
 
