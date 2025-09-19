@@ -131,7 +131,7 @@ First we must setup the system components. You can setup them manually or run th
 ism system component -sa
 ~~~
 
-Just before we install the minimal tools for a chroot, we need first to set the desire kernel, the default C library and the targeted architecture, or ism will complain about an unselected unique dependencies:
+Just before we install the minimal tools for a chroot, we need first to set the desire kernel, the default C library and the targeted architecture, or ism will complain about unselected unique dependencies:
 
 ~~~bash
 ism software kernel-sources -sd linux-kernel-sources
