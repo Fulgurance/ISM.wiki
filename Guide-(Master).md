@@ -125,6 +125,12 @@ ISM is now ready to use !
 
 In this section, we will start now to install the cross toolchain and some temporary tools needed for the next steps.
 
+First we must setup the system components. You can setup them manually or run the following command to setup them all with default values (everything will be disable by default):
+
+~~~bash
+ism system component -sa
+~~~
+
 Just before we install the minimal tools for a chroot, we need first to set the desire kernel, the default C library and the targeted architecture, or ism will complain about an unselected unique dependencies:
 
 ~~~bash
