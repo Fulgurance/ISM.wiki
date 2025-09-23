@@ -155,7 +155,7 @@ The main configuration is managed by a virtual software called **SystemConfigura
 **SystemConfiguration** have as options other virtual softwares those manage the main components of the system.
 By this options, you can select the **bootloader, kernel, init system, the used filesystems, languages, timezones, shells, loggers, crons, windowmanagers, desktop environments, display managers** and graphical **servers**.
 
-First for each components, we will select the options we need/want.
+First for each components, we will select the options we need/want. We will in this example enable the support for the Openrc init.
 
 ~~~bash
 ism software bootloader -eo grub
@@ -185,6 +185,18 @@ ism software udisks -eo dosfstools
 ism software udisks -eo elogind
 ism software gtk -eo wayland
 ism software gtk -eo wayland-protocols
+ism software eudev -eo openrc
+ism software alsa-utils -eo openrc
+ism software @networkingSoftwares-main:dhcpcd -eo openrc
+ism software networkmanager -eo openrc
+ism software acpid -eo openrc
+ism software chrony -eo openrc
+ism software @utilities-main:cronie -eo openrc
+ism software dbus -eo openrc
+ism software power-profiles-daemon -eo openrc
+ism software sysklogd -eo openrc
+ism software tlp -eo openrc
+ism software init -eo openrc
 ~~~
 
 Now we can install the configuration we setup:
