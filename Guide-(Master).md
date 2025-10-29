@@ -61,7 +61,7 @@ ism settings -srp /mnt/ism
 
 _(Optional)_: Set an appropriate job number, adapted to your virtual machine capacity (replace by the correct number), for the host and the new system:
 ~~~bash
-ism settings -ssmo -j8
+ism settings -smo -j8
 ism settings -scmo -j8
 ~~~
 
