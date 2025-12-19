@@ -197,6 +197,8 @@ ism software power-profiles-daemon -eo openrc
 ism software sysklogd -eo openrc
 ism software tlp -eo openrc
 ism software init -eo openrc
+ism software wpa-supplicant -eo openrc
+ism software elogind -eo openrc
 ~~~
 
 Now we can install the configuration we setup:
