@@ -163,6 +163,7 @@ ism software grub -eo efibootmgr
 ism software init -eo openrc
 ism software filesystem -eo dosfstools
 ism software filesystem -eo btrfs-progs
+ism software filesystem -eo e2fsprogs
 ism software language -eo english
 ism software timezone -eo europe
 ism software europe -eo london
