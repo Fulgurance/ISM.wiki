@@ -109,7 +109,6 @@ ism port open https://github.com/Fulgurance/SystemGroups-Main
 ism port open https://github.com/Fulgurance/SystemUsers-Main
 ism port open https://github.com/Fulgurance/LanguageComponents-Main
 ism port open https://github.com/Fulgurance/SystemTimezones-Main
-ism port open https://github.com/Fulgurance/WebBrowsers-Main
 ism port open https://github.com/Fulgurance/VirtualizationSoftwares-Main
 ism port open https://github.com/Fulgurance/QtLibraries-Main
 ~~~
