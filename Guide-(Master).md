@@ -29,7 +29,7 @@ _**Minimal hardware requirements (for the virtual machine)**_.:
 Then install all required tools to build the crosstool chain on the host system (Kubuntu).
 Just run:
 ```bash
-sudo apt install gawk gcc g++ crystal texinfo autoconf automake bison meson patch git
+sudo apt install gawk gcc g++ crystal texinfo autoconf automake bison meson patch git gdisk
 ```
 
 Create the required group and user for ISM:
@@ -214,7 +214,7 @@ We are ready now to perform a chroot under the generated system to prepare the l
 
 First, we will install in our new system **ism**. For that, first install the required dependencies:
 ~~~bash
-ism software install e2fsprogs crystal git
+ism software install crystal git
 ~~~
 
 Mount the uefi partition:
