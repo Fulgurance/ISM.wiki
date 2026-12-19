@@ -61,8 +61,8 @@ ism settings -srp /mnt/ism
 
 _(Optional)_: Set an appropriate job number, adapted to your virtual machine capacity (replace by the correct number), for the host and the new system:
 ~~~bash
-ism settings -smo -j8
-ism settings -scmo -j8
+ism settings system -smo -j8
+ism settings chroot -smo -j8
 ~~~
 
 Open first the ports in your new system:
