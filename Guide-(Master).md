@@ -1,13 +1,11 @@
 # Welcome to the ISM Guide!
 
-***
-**This new wiki is actually experimental, and because it focus on master branch at the moment, you will probably encounter issues.**
-***
+> **Experimental guide**  
+> This guide follows the `master` branch. Commands and port definitions can change together. Use matching versions of ISM and the ports, and take a VM snapshot before you begin.
 
-## 1 - Introduction
-This is the very last guide of ISM usage.
+## 1. Introduction
 
-This documentation focus on the master branch version and help actually the tester to setup a good environment to test the last software features.
+This guide walks you through building an x86-64 Linux system with ISM in VirtualBox. You'll start from a Kubuntu live session, build the base system and a KDE Plasma desktop with OpenRC, then configure GRUB for UEFI boot.
 
 ## 2 - Setup
 All tests are performed under a virtual machine with _VirtualBox_ and by using the _Kubuntu LiveCD_.
@@ -17,7 +15,7 @@ First start a new virtual machine from the _Kubuntu LiveCD_:
 _**Minimal hardware requirements (for the virtual machine)**_.:
 * 100GiB of storage
 * 16GiB of RAM
-
+* EFI enabled
 ***
 
 **BEFORE THE NEXT STEP, FORMAT AND MOUNT THE PARTITION YOU NEED IN /mnt/ism**
@@ -29,7 +27,10 @@ _**Minimal hardware requirements (for the virtual machine)**_.:
 Then install all required tools to build the crosstool chain on the host system (Kubuntu).
 Just run:
 ```bash
-sudo apt install gawk gcc g++ crystal texinfo autoconf automake bison meson patch git gdisk
+sudo apt update
+sudo apt install build-essential gawk crystal texinfo autoconf automake bison \
+    meson ninja-build patch git gdisk util-linux e2fsprogs pkg-config \
+    libssl-dev libevent-dev libgc-dev libpcre2-dev libyaml-dev libgmp-dev zlib1g-dev
 ```
 
 Create the required group and user for ISM:
@@ -67,50 +68,57 @@ ism settings chroot -smo -j8
 
 Open first the ports in your new system:
 ~~~bash
-ism port open https://github.com/Fulgurance/Firmwares-Main
-ism port open https://github.com/Fulgurance/Utilities-Main
-ism port open https://github.com/Fulgurance/DisplayManagers-Main
-ism port open https://github.com/Fulgurance/Shells-Main
-ism port open https://github.com/Fulgurance/InitSystems-Main
-ism port open https://github.com/Fulgurance/SecurityLibraries-Main
-ism port open https://github.com/Fulgurance/BaseLibraries-Main
-ism port open https://github.com/Fulgurance/KdeSoftwares-Main
-ism port open https://github.com/Fulgurance/WebBrowsers-Main
-ism port open https://github.com/Fulgurance/ProgrammingLanguages-Main
-ism port open https://github.com/Fulgurance/ProgrammingTools-Main
-ism port open https://github.com/Fulgurance/MultimediaSoftwares-Main
-ism port open https://github.com/Fulgurance/NetworkingLibraries-Main
-ism port open https://github.com/Fulgurance/GraphicsLibraries-Main
-ism port open https://github.com/Fulgurance/Bootloaders-Main
-ism port open https://github.com/Fulgurance/Fonts-Main
-ism port open https://github.com/Fulgurance/Kernels-Main
-ism port open https://github.com/Fulgurance/XorgBase-Main
-ism port open https://github.com/Fulgurance/FileSystems-Main
-ism port open https://github.com/Fulgurance/MultimediaLibraries-Main
-ism port open https://github.com/Fulgurance/SystemBase-Main
-ism port open https://github.com/Fulgurance/Components-Main
-ism port open https://github.com/Fulgurance/ArchitectureComponents-Main
-ism port open https://github.com/Fulgurance/SecuritySoftwares-Main
-ism port open https://github.com/Fulgurance/NetworkingSoftwares-Main
-ism port open https://github.com/Fulgurance/Archivers-Main
-ism port open https://github.com/Fulgurance/Xml-Main
-ism port open https://github.com/Fulgurance/WindowManagers-Main
-ism port open https://github.com/Fulgurance/VideoDrivers-Main
-ism port open https://github.com/Fulgurance/TextEditors-Main
-ism port open https://github.com/Fulgurance/Terminals-Main
-ism port open https://github.com/Fulgurance/KdeBase-Main
-ism port open https://github.com/Fulgurance/InputDrivers-Main
-ism port open https://github.com/Fulgurance/InputDriverLibraries-Main
-ism port open https://github.com/Fulgurance/Sgml-Main
-ism port open https://github.com/Fulgurance/Shells-Extra
-ism port open https://github.com/Fulgurance/DatabaseLibraries-Main
-ism port open https://github.com/Fulgurance/OfficeSoftwares-Main
-ism port open https://github.com/Fulgurance/SystemGroups-Main
-ism port open https://github.com/Fulgurance/SystemUsers-Main
-ism port open https://github.com/Fulgurance/LanguageComponents-Main
-ism port open https://github.com/Fulgurance/SystemTimezones-Main
-ism port open https://github.com/Fulgurance/VirtualizationSoftwares-Main
-ism port open https://github.com/Fulgurance/QtLibraries-Main
+ports=(
+    Archivers-Main
+    BaseLibraries-Main
+    Bootloaders-Main
+    Components-Main
+    DatabaseLibraries-Main
+    DisplayManagers-Main
+    FileSystems-Main
+    Firmwares-Main
+    Fonts-Main
+    GraphicsLibraries-Main
+    GraphicsSoftwares-Main
+    Implementations-Main
+    InitSystems-Main
+    InputDriverLibraries-Main
+    InputDrivers-Main
+    KdeBase-Main
+    KdeSoftwares-Main
+    Kernels-Main
+    LanguageModels-Main
+    MultimediaLibraries-Main
+    MultimediaSoftwares-Main
+    NetworkingLibraries-Main
+    NetworkingSoftwares-Main
+    OfficeSoftwares-Main
+    ProgrammingLanguages-Main
+    ProgrammingTools-Main
+    QtLibraries-Main
+    SecurityLibraries-Main
+    SecuritySoftwares-Main
+    Sgml-Main
+    Shells-Extra
+    Shells-Main
+    SystemBase-Main
+    SystemGroups-Main
+    SystemTimezones-Main
+    SystemUsers-Main
+    Terminals-Main
+    TextEditors-Main
+    Utilities-Main
+    VideoDrivers-Main
+    VirtualizationSoftwares-Main
+    WebBrowsers-Main
+    WindowManagers-Main
+    Xml-Main
+    XorgBase-Main
+)
+
+for port in "${ports[@]}"; do
+    ism port open "https://github.com/Fulgurance/$port" || break
+done
 ~~~
 
 Now we synchronize them to get the last updates:
