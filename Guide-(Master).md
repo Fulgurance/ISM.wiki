@@ -87,15 +87,17 @@ ports=(
     KdeBase-Main
     KdeSoftwares-Main
     Kernels-Main
-    LanguageModels-Main
     MultimediaLibraries-Main
     MultimediaSoftwares-Main
     NetworkingLibraries-Main
     NetworkingSoftwares-Main
     OfficeSoftwares-Main
+    PerlLibraries-Main
     ProgrammingLanguages-Main
     ProgrammingTools-Main
+    PythonLibraries-Main
     QtLibraries-Main
+    RustLibraries-Main
     SecurityLibraries-Main
     SecuritySoftwares-Main
     Sgml-Main
